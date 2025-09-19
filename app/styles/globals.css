@@ -47,4 +47,16 @@ h1, h2, h3, h4, h5, h6 {
 */
 #root, #__next {
   isolation: isolate;
+}
+
+/* CSS Variables for Basketball Journey */
+:root {
+  --basketball-orange: #ff6b35;
+  --neon-green: #00ff80;
+  --dark-cinematic: #0a0a0a;
+  --court-wood: #8b4513;
+  --plant-green: #228b22;
+  --film-dark: #1a1a1a;
+  --text-light: #ffffff;
+  --accent-glow: 0 0 20px;
 } 

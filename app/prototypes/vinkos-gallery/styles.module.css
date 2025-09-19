@@ -1,0 +1,513 @@
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Gunter:wght@400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Acumin+Variable+Concept:wght@100..900&display=swap');
+
+/* CSS Variables for Neon Colors */
+:root {
+  --neon-pink: #ff0080;
+  --neon-green: #00ff80;
+  --neon-purple: #8000ff;
+  --neon-blue: #0080ff;
+  --neon-yellow: #ffff00;
+  --dark-bg: #0a0a0a;
+  --glow-intensity: 0 0 20px;
+}
+
+/* Global Styles */
+.container {
+  min-height: 100vh;
+  background: var(--dark-bg);
+  position: relative;
+  overflow: hidden;
+  font-family: 'Acumin Variable Concept', sans-serif;
+  color: white;
+}
+
+/* Psychedelic Background */
+.background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+.gradientWave1 {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+    circle at 30% 20%,
+    rgba(255, 0, 128, 0.3) 0%,
+    transparent 50%
+  );
+  animation: waveFloat1 8s ease-in-out infinite;
+}
+
+.gradientWave2 {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+    circle at 70% 80%,
+    rgba(0, 255, 128, 0.3) 0%,
+    transparent 50%
+  );
+  animation: waveFloat2 12s ease-in-out infinite reverse;
+}
+
+.gradientWave3 {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(128, 0, 255, 0.2) 0%,
+    transparent 60%
+  );
+  animation: waveFloat3 10s ease-in-out infinite;
+}
+
+.psychedelicPattern {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(circle at 20% 20%, rgba(0, 128, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(255, 255, 0, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 40% 60%, rgba(255, 0, 128, 0.1) 0%, transparent 50%);
+  animation: patternShift 15s linear infinite;
+}
+
+/* Background Animations */
+@keyframes waveFloat1 {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  33% { transform: translate(30px, -20px) rotate(120deg); }
+  66% { transform: translate(-20px, 30px) rotate(240deg); }
+}
+
+@keyframes waveFloat2 {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(-40px, 20px) rotate(180deg); }
+}
+
+@keyframes waveFloat3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(20px, -30px) scale(1.1); }
+}
+
+@keyframes patternShift {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(100px, 100px); }
+}
+
+/* Main Content */
+.content {
+  position: relative;
+  z-index: 1;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* Title Styles */
+.title {
+  font-family: 'Gunter', serif;
+  font-size: 4rem;
+  font-weight: 400;
+  text-align: center;
+  margin: 2rem 0 4rem 0;
+  background: linear-gradient(
+    45deg,
+    var(--neon-pink),
+    var(--neon-green),
+    var(--neon-purple),
+    var(--neon-blue)
+  );
+  background-size: 400% 400%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: titleGlow 3s ease-in-out infinite, gradientShift 4s ease-in-out infinite;
+  text-shadow: 
+    var(--glow-intensity) var(--neon-pink),
+    var(--glow-intensity) var(--neon-green),
+    var(--glow-intensity) var(--neon-purple);
+}
+
+@keyframes titleGlow {
+  0%, 100% { 
+    filter: drop-shadow(0 0 20px var(--neon-pink));
+  }
+  33% { 
+    filter: drop-shadow(0 0 30px var(--neon-green));
+  }
+  66% { 
+    filter: drop-shadow(0 0 25px var(--neon-purple));
+  }
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Elements Grid */
+.elementsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3rem;
+  max-width: 800px;
+  width: 100%;
+}
+
+.element {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+.element:hover {
+  transform: translateY(-10px);
+  box-shadow: 
+    0 20px 40px rgba(255, 0, 128, 0.3),
+    0 0 30px rgba(0, 255, 128, 0.2);
+}
+
+.elementLabel {
+  font-family: 'Acumin Variable Concept', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 300;
+  color: var(--neon-blue);
+  text-shadow: 0 0 10px var(--neon-blue);
+}
+
+/* Basketball Styles */
+.basketball {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ff6b35, #ff8e53);
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.element:hover .basketball {
+  animation: basketballSpin 2s linear infinite;
+  box-shadow: 
+    0 0 30px var(--neon-pink),
+    inset 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+.basketballLines {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+}
+
+.basketballLines::before,
+.basketballLines::after {
+  content: '';
+  position: absolute;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 50%;
+}
+
+.basketballLines::before {
+  width: 100%;
+  height: 2px;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+}
+
+.basketballLines::after {
+  width: 2px;
+  height: 100%;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+}
+
+@keyframes basketballSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Skateboard Styles */
+.skateboard {
+  width: 150px;
+  height: 40px;
+  background: linear-gradient(45deg, #2c2c2c, #1a1a1a);
+  border-radius: 20px;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.element:hover .skateboard {
+  animation: skateboardTilt 1.5s ease-in-out infinite;
+  box-shadow: 
+    0 0 25px var(--neon-green),
+    inset 0 0 15px rgba(0, 255, 128, 0.2);
+}
+
+.skateboardWheels {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+}
+
+.wheel {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: radial-gradient(circle, #333, #000);
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.wheel:first-child {
+  left: 10px;
+}
+
+.wheel:last-child {
+  right: 10px;
+}
+
+@keyframes skateboardTilt {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-15deg); }
+  75% { transform: rotate(15deg); }
+}
+
+/* Bicycle Styles */
+.bicycle {
+  width: 180px;
+  height: 120px;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.element:hover .bicycle {
+  animation: bicycleGlow 2s ease-in-out infinite;
+}
+
+.bicycleFrame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100px;
+  height: 60px;
+  border: 3px solid var(--neon-purple);
+  border-radius: 50px 10px 10px 50px;
+  box-shadow: 0 0 20px var(--neon-purple);
+}
+
+.bicycleWheels {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+}
+
+.bikeWheel {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--neon-blue);
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+  box-shadow: 0 0 15px var(--neon-blue);
+}
+
+.bikeWheel:first-child {
+  left: 20px;
+}
+
+.bikeWheel:last-child {
+  right: 20px;
+}
+
+.element:hover .bikeWheel {
+  animation: wheelSpin 1s linear infinite;
+}
+
+.spoke {
+  position: absolute;
+  width: 1px;
+  height: 15px;
+  background: var(--neon-blue);
+  top: 50%;
+  left: 50%;
+  transform-origin: 50% 0%;
+  box-shadow: 0 0 5px var(--neon-blue);
+}
+
+.spoke:nth-child(1) { transform: translate(-50%, -50%) rotate(0deg); }
+.spoke:nth-child(2) { transform: translate(-50%, -50%) rotate(90deg); }
+.spoke:nth-child(3) { transform: translate(-50%, -50%) rotate(180deg); }
+.spoke:nth-child(4) { transform: translate(-50%, -50%) rotate(270deg); }
+
+@keyframes bicycleGlow {
+  0%, 100% { 
+    filter: drop-shadow(0 0 20px var(--neon-purple));
+  }
+  50% { 
+    filter: drop-shadow(0 0 40px var(--neon-blue));
+  }
+}
+
+@keyframes wheelSpin {
+  0% { transform: translateY(-50%) rotate(0deg); }
+  100% { transform: translateY(-50%) rotate(360deg); }
+}
+
+/* Plant Styles */
+.plant {
+  width: 80px;
+  height: 120px;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.element:hover .plant {
+  animation: plantSway 2s ease-in-out infinite;
+}
+
+.plantStem {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 80px;
+  background: linear-gradient(to top, #8B4513, #A0522D);
+  border-radius: 4px;
+  box-shadow: 0 0 10px rgba(139, 69, 19, 0.5);
+}
+
+.plantLeaves {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  height: 100px;
+}
+
+.leaf {
+  position: absolute;
+  width: 20px;
+  height: 30px;
+  background: linear-gradient(45deg, var(--neon-green), #00cc66);
+  border-radius: 50% 0 50% 0;
+  box-shadow: 0 0 15px var(--neon-green);
+}
+
+.leaf:nth-child(1) {
+  top: 0;
+  left: 20px;
+  transform: rotate(-30deg);
+}
+
+.leaf:nth-child(2) {
+  top: 10px;
+  right: 20px;
+  transform: rotate(30deg);
+}
+
+.leaf:nth-child(3) {
+  top: 30px;
+  left: 10px;
+  transform: rotate(-60deg);
+}
+
+.leaf:nth-child(4) {
+  top: 40px;
+  right: 10px;
+  transform: rotate(60deg);
+}
+
+.element:hover .leaf {
+  animation: leafGlow 1.5s ease-in-out infinite;
+}
+
+@keyframes plantSway {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-5deg); }
+  75% { transform: rotate(5deg); }
+}
+
+@keyframes leafGlow {
+  0%, 100% { 
+    box-shadow: 0 0 15px var(--neon-green);
+  }
+  50% { 
+    box-shadow: 0 0 25px var(--neon-green), 0 0 35px var(--neon-yellow);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .title {
+    font-size: 2.5rem;
+  }
+  
+  .elementsGrid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .element {
+    padding: 1.5rem;
+  }
+  
+  .basketball {
+    width: 100px;
+    height: 100px;
+  }
+  
+  .skateboard {
+    width: 120px;
+    height: 32px;
+  }
+  
+  .bicycle {
+    width: 150px;
+    height: 100px;
+  }
+  
+  .plant {
+    width: 70px;
+    height: 100px;
+  }
+}
