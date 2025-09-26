@@ -1,0 +1,1591 @@
+/* Import variable fonts from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Recursive:wght@300..1000&family=Source+Sans+3:wght@200..900&family=Playfair+Display:wght@400..900&family=Dancing+Script:wght@400..700&family=Great+Vibes&family=Satisfy&family=Allura&family=Alex+Brush&family=Amatic+SC:wght@400;700&display=swap');
+
+.container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 2rem;
+  font-family: 'Inter', sans-serif;
+  color: white;
+  transition: all 0.5s ease;
+}
+
+.psychedelicMode {
+  background: linear-gradient(135deg, #000000 0%, #1a0033 50%, #000000 100%);
+  position: relative;
+}
+
+.psychedelicMode::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 20% 80%, rgba(255, 0, 128, 0.1) 0%, transparent 50%),
+              radial-gradient(circle at 80% 20%, rgba(0, 255, 128, 0.1) 0%, transparent 50%),
+              radial-gradient(circle at 40% 40%, rgba(128, 0, 255, 0.1) 0%, transparent 50%);
+  animation: psychedelicBackground 8s ease-in-out infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Animated Flower Background */
+.psychedelicMode::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    /* Flower 1 */
+    radial-gradient(ellipse 30px 60px at 15% 20%, rgba(255, 100, 200, 0.4) 0%, transparent 70%),
+    radial-gradient(ellipse 60px 30px at 15% 20%, rgba(255, 100, 200, 0.4) 0%, transparent 70%),
+    radial-gradient(circle 15px at 15% 20%, rgba(255, 204, 0, 0.6) 0%, transparent 70%),
+    
+    /* Flower 2 */
+    radial-gradient(ellipse 25px 50px at 85% 25%, rgba(100, 255, 200, 0.4) 0%, transparent 70%),
+    radial-gradient(ellipse 50px 25px at 85% 25%, rgba(100, 255, 200, 0.4) 0%, transparent 70%),
+    radial-gradient(circle 12px at 85% 25%, rgba(255, 204, 0, 0.6) 0%, transparent 70%),
+    
+    /* Flower 3 */
+    radial-gradient(ellipse 35px 70px at 25% 75%, rgba(200, 100, 255, 0.4) 0%, transparent 70%),
+    radial-gradient(ellipse 70px 35px at 25% 75%, rgba(200, 100, 255, 0.4) 0%, transparent 70%),
+    radial-gradient(circle 17px at 25% 75%, rgba(255, 204, 0, 0.6) 0%, transparent 70%),
+    
+    /* Flower 4 */
+    radial-gradient(ellipse 28px 56px at 75% 80%, rgba(255, 200, 100, 0.4) 0%, transparent 70%),
+    radial-gradient(ellipse 56px 28px at 75% 80%, rgba(255, 200, 100, 0.4) 0%, transparent 70%),
+    radial-gradient(circle 14px at 75% 80%, rgba(255, 204, 0, 0.6) 0%, transparent 70%),
+    
+    /* Flower 5 */
+    radial-gradient(ellipse 32px 64px at 50% 15%, rgba(100, 200, 255, 0.4) 0%, transparent 70%),
+    radial-gradient(ellipse 64px 32px at 50% 15%, rgba(100, 200, 255, 0.4) 0%, transparent 70%),
+    radial-gradient(circle 16px at 50% 15%, rgba(255, 204, 0, 0.6) 0%, transparent 70%),
+    
+    /* Flower 6 */
+    radial-gradient(ellipse 26px 52px at 65% 45%, rgba(255, 150, 150, 0.4) 0%, transparent 70%),
+    radial-gradient(ellipse 52px 26px at 65% 45%, rgba(255, 150, 150, 0.4) 0%, transparent 70%),
+    radial-gradient(circle 13px at 65% 45%, rgba(255, 204, 0, 0.6) 0%, transparent 70%),
+    
+    /* Flower 7 */
+    radial-gradient(ellipse 29px 58px at 35% 55%, rgba(150, 255, 150, 0.4) 0%, transparent 70%),
+    radial-gradient(ellipse 58px 29px at 35% 55%, rgba(150, 255, 150, 0.4) 0%, transparent 70%),
+    radial-gradient(circle 14px at 35% 55%, rgba(255, 204, 0, 0.6) 0%, transparent 70%),
+    
+    /* Light blue background */
+    linear-gradient(135deg, rgba(173, 216, 230, 0.3) 0%, rgba(135, 206, 235, 0.2) 100%);
+  
+  animation: flowerBloom 12s ease-in-out infinite,
+             flowerFloat 8s ease-in-out infinite;
+  pointer-events: none;
+  z-index: -2;
+}
+
+@keyframes psychedelicBackground {
+  0%, 100% { 
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% { 
+    opacity: 0.6;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes flowerBloom {
+  0%, 100% { 
+    background: 
+      /* Flower 1 */
+      radial-gradient(ellipse 30px 60px at 15% 20%, rgba(255, 100, 200, 0.4) 0%, transparent 70%),
+      radial-gradient(ellipse 60px 30px at 15% 20%, rgba(255, 100, 200, 0.4) 0%, transparent 70%),
+      radial-gradient(circle 15px at 15% 20%, rgba(255, 204, 0, 0.6) 0%, transparent 70%),
+      
+      /* Flower 2 */
+      radial-gradient(ellipse 25px 50px at 85% 25%, rgba(100, 255, 200, 0.4) 0%, transparent 70%),
+      radial-gradient(ellipse 50px 25px at 85% 25%, rgba(100, 255, 200, 0.4) 0%, transparent 70%),
+      radial-gradient(circle 12px at 85% 25%, rgba(255, 204, 0, 0.6) 0%, transparent 70%),
+      
+      /* Flower 3 */
+      radial-gradient(ellipse 35px 70px at 25% 75%, rgba(200, 100, 255, 0.4) 0%, transparent 70%),
+      radial-gradient(ellipse 70px 35px at 25% 75%, rgba(200, 100, 255, 0.4) 0%, transparent 70%),
+      radial-gradient(circle 17px at 25% 75%, rgba(255, 204, 0, 0.6) 0%, transparent 70%),
+      
+      /* Flower 4 */
+      radial-gradient(ellipse 28px 56px at 75% 80%, rgba(255, 200, 100, 0.4) 0%, transparent 70%),
+      radial-gradient(ellipse 56px 28px at 75% 80%, rgba(255, 200, 100, 0.4) 0%, transparent 70%),
+      radial-gradient(circle 14px at 75% 80%, rgba(255, 204, 0, 0.6) 0%, transparent 70%),
+      
+      /* Flower 5 */
+      radial-gradient(ellipse 32px 64px at 50% 15%, rgba(100, 200, 255, 0.4) 0%, transparent 70%),
+      radial-gradient(ellipse 64px 32px at 50% 15%, rgba(100, 200, 255, 0.4) 0%, transparent 70%),
+      radial-gradient(circle 16px at 50% 15%, rgba(255, 204, 0, 0.6) 0%, transparent 70%),
+      
+      /* Flower 6 */
+      radial-gradient(ellipse 26px 52px at 65% 45%, rgba(255, 150, 150, 0.4) 0%, transparent 70%),
+      radial-gradient(ellipse 52px 26px at 65% 45%, rgba(255, 150, 150, 0.4) 0%, transparent 70%),
+      radial-gradient(circle 13px at 65% 45%, rgba(255, 204, 0, 0.6) 0%, transparent 70%),
+      
+      /* Flower 7 */
+      radial-gradient(ellipse 29px 58px at 35% 55%, rgba(150, 255, 150, 0.4) 0%, transparent 70%),
+      radial-gradient(ellipse 58px 29px at 35% 55%, rgba(150, 255, 150, 0.4) 0%, transparent 70%),
+      radial-gradient(circle 14px at 35% 55%, rgba(255, 204, 0, 0.6) 0%, transparent 70%),
+      
+      /* Light blue background */
+      linear-gradient(135deg, rgba(173, 216, 230, 0.3) 0%, rgba(135, 206, 235, 0.2) 100%);
+    opacity: 0.8;
+  }
+  25% { 
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  50% { 
+    opacity: 0.9;
+    transform: scale(1.1);
+  }
+  75% { 
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes flowerFloat {
+  0%, 100% { 
+    transform: translateY(0px) translateX(0px);
+  }
+  33% { 
+    transform: translateY(-5px) translateX(3px);
+  }
+  66% { 
+    transform: translateY(3px) translateX(-2px);
+  }
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-bottom: 3rem;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  padding: 2rem;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.inputSection,
+.effectSelector {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.label {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #f8f9fa;
+}
+
+.textInput {
+  padding: 1rem;
+  font-size: 1.2rem;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  backdrop-filter: blur(5px);
+  transition: all 0.3s ease;
+}
+
+.textInput:focus {
+  outline: none;
+  border-color: #fff;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+.textInput::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.effectSelect {
+  padding: 1rem;
+  font-size: 1rem;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  backdrop-filter: blur(5px);
+  cursor: pointer;
+}
+
+.effectSelect option {
+  background: #667eea;
+  color: white;
+}
+
+.displayArea {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+  margin-bottom: 3rem;
+}
+
+.typographyDisplay {
+  font-size: 3rem;
+  font-weight: 700;
+  text-align: center;
+  transition: all 0.5s ease;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  min-height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+/* Circular Text Effect */
+.circular {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  animation: rotate 20s linear infinite;
+  overflow: hidden;
+}
+
+.circular::before {
+  content: attr(data-text);
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  transform: rotate(180deg);
+  animation: counterRotate 20s linear infinite;
+  text-align: center;
+  padding: 1rem;
+  word-wrap: break-word;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes counterRotate {
+  from { transform: rotate(180deg); }
+  to { transform: rotate(-180deg); }
+}
+
+/* 3D Skewed Text Effect */
+.skew3d {
+  font-family: 'Recursive', monospace;
+  font-weight: 800;
+  transform: perspective(500px) rotateX(45deg) rotateY(-15deg) skew(-10deg, 5deg);
+  background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
+  animation: float3d 3s ease-in-out infinite;
+}
+
+@keyframes float3d {
+  0%, 100% { transform: perspective(500px) rotateX(45deg) rotateY(-15deg) skew(-10deg, 5deg) translateY(0px); }
+  50% { transform: perspective(500px) rotateX(45deg) rotateY(-15deg) skew(-10deg, 5deg) translateY(-20px); }
+}
+
+/* Wavy Text Effect */
+.wavy {
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 700;
+  background: linear-gradient(45deg, #ff9a9e, #fecfef, #fecfef, #ff9a9e);
+  background-size: 400% 400%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: wavy 2s ease-in-out infinite, gradientShift 3s ease-in-out infinite;
+  position: relative;
+  display: inline-block;
+}
+
+@keyframes wavy {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  25% { transform: translateY(-10px) rotate(1deg); }
+  50% { transform: translateY(-5px) rotate(0deg); }
+  75% { transform: translateY(-15px) rotate(-1deg); }
+}
+
+@keyframes wave {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  25% { transform: translateY(10px) rotate(-1deg); }
+  50% { transform: translateY(5px) rotate(0deg); }
+  75% { transform: translateY(15px) rotate(1deg); }
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Variable Font Effect */
+.variable {
+  font-family: 'Inter', sans-serif;
+  font-variation-settings: 'wght' 400, 'slnt' 0;
+  font-size: 4rem;
+  background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4);
+  background-size: 400% 400%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: variableFont 4s ease-in-out infinite, gradientFlow 3s ease-in-out infinite;
+}
+
+@keyframes variableFont {
+  0% { 
+    font-variation-settings: 'wght' 100, 'slnt' 0;
+    transform: scale(1);
+  }
+  25% { 
+    font-variation-settings: 'wght' 600, 'slnt' -10;
+    transform: scale(1.05);
+  }
+  50% { 
+    font-variation-settings: 'wght' 900, 'slnt' -20;
+    transform: scale(1.1);
+  }
+  75% { 
+    font-variation-settings: 'wght' 300, 'slnt' 10;
+    transform: scale(1.05);
+  }
+  100% { 
+    font-variation-settings: 'wght' 100, 'slnt' 0;
+    transform: scale(1);
+  }
+}
+
+@keyframes gradientFlow {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Perspective Text Effect */
+.perspective {
+  font-family: 'Recursive', monospace;
+  font-weight: 800;
+  transform: perspective(1000px) rotateX(60deg) rotateY(0deg);
+  background: linear-gradient(45deg, #667eea, #764ba2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.4));
+  animation: perspectiveFloat 4s ease-in-out infinite;
+}
+
+@keyframes perspectiveFloat {
+  0%, 100% { 
+    transform: perspective(1000px) rotateX(60deg) rotateY(0deg) translateZ(0px);
+  }
+  50% { 
+    transform: perspective(1000px) rotateX(60deg) rotateY(10deg) translateZ(50px);
+  }
+}
+
+/* Gradient Text Effect */
+.gradient {
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 700;
+  background: linear-gradient(
+    45deg,
+    #ff6b6b,
+    #4ecdc4,
+    #45b7d1,
+    #96ceb4,
+    #feca57,
+    #ff9ff3,
+    #54a0ff
+  );
+  background-size: 400% 400%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientWave 3s ease-in-out infinite, textGlow 2s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.3));
+}
+
+@keyframes gradientWave {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes textGlow {
+  0% { filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.3)); }
+  100% { filter: drop-shadow(0 0 40px rgba(255, 255, 255, 0.6)); }
+}
+
+/* Psychedelic Fluid Font Effect */
+.psychedelic {
+  font-family: 'Dancing Script', 'Great Vibes', 'Satisfy', 'Allura', 'Alex Brush', cursive;
+  font-weight: 700;
+  font-size: 4.5rem;
+  background: linear-gradient(
+    45deg,
+    #ff0080,
+    #ff8000,
+    #ffff00,
+    #80ff00,
+    #00ff80,
+    #0080ff,
+    #8000ff,
+    #ff0080
+  );
+  background-size: 800% 800%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: psychedelicFlow 4s ease-in-out infinite, 
+             psychedelicGlow 2s ease-in-out infinite,
+             psychedelicShimmer 3s ease-in-out infinite,
+             fluidShapeMorph 6s ease-in-out infinite,
+             liquidWobble 3s ease-in-out infinite,
+             waterFlow 5s ease-in-out infinite,
+             dropletDrip 8s ease-in-out infinite;
+  position: relative;
+  display: inline-block;
+  filter: drop-shadow(0 0 20px rgba(255, 0, 128, 0.8))
+          drop-shadow(0 0 40px rgba(0, 255, 128, 0.6))
+          drop-shadow(0 0 60px rgba(128, 0, 255, 0.4));
+  transform-origin: center;
+  transform-style: preserve-3d;
+  /* Make letters look like water drops */
+  transform: perspective(500px) rotateX(15deg);
+  font-variation-settings: 'wght' 900, 'slnt' -15;
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+  /* Water drop shape effects */
+  padding: 1.5rem 3rem;
+  border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  clip-path: polygon(30% 0%, 70% 0%, 85% 30%, 90% 60%, 70% 100%, 30% 100%, 10% 60%, 15% 30%);
+  background: linear-gradient(
+    135deg,
+    rgba(0, 191, 255, 0.9),
+    rgba(0, 255, 127, 0.8),
+    rgba(138, 43, 226, 0.9),
+    rgba(255, 20, 147, 0.8)
+  ) !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: white !important;
+  color: white !important;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 
+    inset 0 0 20px rgba(255, 255, 255, 0.2),
+    0 0 30px rgba(0, 191, 255, 0.5),
+    0 0 60px rgba(138, 43, 226, 0.3);
+}
+
+.psychedelic::before {
+  content: '';
+  position: absolute;
+  top: -15px;
+  left: -15px;
+  right: -15px;
+  bottom: -15px;
+  background: radial-gradient(ellipse at 25% 25%, 
+    rgba(255, 255, 255, 0.8) 0%,
+    rgba(255, 255, 255, 0.4) 20%,
+    rgba(0, 191, 255, 0.3) 40%,
+    transparent 70%);
+  border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  clip-path: polygon(30% 0%, 70% 0%, 85% 30%, 90% 60%, 70% 100%, 30% 100%, 10% 60%, 15% 30%);
+  animation: waterDropShimmer 3s ease-in-out infinite,
+             liquidDrip 7s ease-in-out infinite,
+             waterReflection 4s ease-in-out infinite;
+  z-index: -1;
+}
+
+.psychedelic::after {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  right: -8px;
+  bottom: -8px;
+  background: radial-gradient(ellipse at 70% 30%, 
+    rgba(255, 255, 255, 0.6) 0%,
+    rgba(138, 43, 226, 0.4) 25%,
+    rgba(0, 255, 127, 0.3) 50%,
+    transparent 75%);
+  border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  clip-path: polygon(30% 0%, 70% 0%, 85% 30%, 90% 60%, 70% 100%, 30% 100%, 10% 60%, 15% 30%);
+  animation: waterDropHighlight 4s ease-in-out infinite,
+             fluidRipple 6s ease-in-out infinite,
+             waterSurface 5s ease-in-out infinite;
+  z-index: -2;
+}
+
+@keyframes psychedelicFlow {
+  0%, 100% { 
+    transform: translateY(0px) rotate(0deg) scale(1) skew(0deg, 0deg);
+    background-position: 0% 50%;
+  }
+  12.5% { 
+    transform: translateY(-3px) rotate(0.5deg) scale(1.01) skew(1deg, 0deg);
+    background-position: 12.5% 37.5%;
+  }
+  25% { 
+    transform: translateY(-8px) rotate(1deg) scale(1.02) skew(0deg, -1deg);
+    background-position: 25% 25%;
+  }
+  37.5% { 
+    transform: translateY(-6px) rotate(-0.5deg) scale(1.03) skew(-1deg, 1deg);
+    background-position: 37.5% 12.5%;
+  }
+  50% { 
+    transform: translateY(-4px) rotate(-1deg) scale(1.05) skew(0deg, 0deg);
+    background-position: 100% 50%;
+  }
+  62.5% { 
+    transform: translateY(-10px) rotate(0.7deg) scale(1.03) skew(1deg, -1deg);
+    background-position: 62.5% 62.5%;
+  }
+  75% { 
+    transform: translateY(-12px) rotate(0.5deg) scale(1.02) skew(-0.5deg, 1deg);
+    background-position: 75% 75%;
+  }
+  87.5% { 
+    transform: translateY(-7px) rotate(-0.3deg) scale(1.01) skew(0.5deg, -0.5deg);
+    background-position: 87.5% 87.5%;
+  }
+}
+
+@keyframes psychedelicGlow {
+  0%, 100% { 
+    filter: drop-shadow(0 0 20px rgba(255, 0, 128, 0.8))
+            drop-shadow(0 0 40px rgba(0, 255, 128, 0.6))
+            drop-shadow(0 0 60px rgba(128, 0, 255, 0.4));
+  }
+  50% { 
+    filter: drop-shadow(0 0 30px rgba(255, 128, 0, 0.9))
+            drop-shadow(0 0 60px rgba(255, 0, 255, 0.7))
+            drop-shadow(0 0 90px rgba(0, 255, 255, 0.5));
+  }
+}
+
+@keyframes psychedelicShimmer {
+  0%, 100% { 
+    background-position: 0% 50%;
+    opacity: 1;
+  }
+  25% { 
+    background-position: 25% 25%;
+    opacity: 0.8;
+  }
+  50% { 
+    background-position: 100% 50%;
+    opacity: 0.9;
+  }
+  75% { 
+    background-position: 75% 75%;
+    opacity: 0.7;
+  }
+}
+
+@keyframes fluidDistort {
+  0%, 100% { 
+    transform: skew(0deg, 0deg) scale(1) rotate(0deg);
+  }
+  12.5% { 
+    transform: skew(3deg, -2deg) scale(1.02) rotate(0.5deg);
+  }
+  25% { 
+    transform: skew(2deg, -1deg) scale(1.01) rotate(-0.3deg);
+  }
+  37.5% { 
+    transform: skew(-2deg, 3deg) scale(1.03) rotate(0.7deg);
+  }
+  50% { 
+    transform: skew(-1deg, 2deg) scale(1.02) rotate(-0.5deg);
+  }
+  62.5% { 
+    transform: skew(1deg, -2deg) scale(1.01) rotate(0.3deg);
+  }
+  75% { 
+    transform: skew(1deg, -0.5deg) scale(1.01) rotate(-0.2deg);
+  }
+  87.5% { 
+    transform: skew(-1deg, 1deg) scale(1.02) rotate(0.4deg);
+  }
+}
+
+@keyframes fluidRipple {
+  0%, 100% { 
+    transform: scale(1) rotate(0deg);
+  }
+  33% { 
+    transform: scale(1.03) rotate(1deg);
+  }
+  66% { 
+    transform: scale(0.98) rotate(-1deg);
+  }
+}
+
+@keyframes fluidShapeMorph {
+  0%, 100% { 
+    transform: perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1) skew(0deg, 0deg);
+  }
+  16.66% { 
+    transform: perspective(1000px) rotateX(5deg) rotateY(-3deg) scale(1.02) skew(2deg, -1deg);
+  }
+  33.33% { 
+    transform: perspective(1000px) rotateX(-3deg) rotateY(5deg) scale(1.05) skew(-2deg, 2deg);
+  }
+  50% { 
+    transform: perspective(1000px) rotateX(3deg) rotateY(-5deg) scale(1.03) skew(1deg, -2deg);
+  }
+  66.66% { 
+    transform: perspective(1000px) rotateX(-5deg) rotateY(3deg) scale(1.01) skew(-1deg, 1deg);
+  }
+  83.33% { 
+    transform: perspective(1000px) rotateX(2deg) rotateY(-2deg) scale(1.04) skew(1deg, -1deg);
+  }
+}
+
+@keyframes liquidWobble {
+  0%, 100% { 
+    transform: translateY(0px) scaleX(1) scaleY(1);
+  }
+  25% { 
+    transform: translateY(-5px) scaleX(1.02) scaleY(0.98);
+  }
+  50% { 
+    transform: translateY(-2px) scaleX(0.98) scaleY(1.02);
+  }
+  75% { 
+    transform: translateY(-8px) scaleX(1.01) scaleY(0.99);
+  }
+}
+
+@keyframes liquidDrip {
+  0%, 100% { 
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+  20% { 
+    transform: translateY(-3px) rotate(0.5deg) scale(1.01);
+  }
+  40% { 
+    transform: translateY(-6px) rotate(-0.3deg) scale(1.03);
+  }
+  60% { 
+    transform: translateY(-4px) rotate(0.7deg) scale(1.02);
+  }
+  80% { 
+    transform: translateY(-7px) rotate(-0.5deg) scale(1.04);
+  }
+}
+
+@keyframes organicPulse {
+  0%, 100% { 
+    transform: scale(1) skew(0deg, 0deg);
+  }
+  33% { 
+    transform: scale(1.02) skew(1deg, -0.5deg);
+  }
+  66% { 
+    transform: scale(0.98) skew(-0.5deg, 1deg);
+  }
+}
+
+@keyframes liquidMelt {
+  0%, 100% { 
+    transform: perspective(800px) rotateX(0deg) rotateZ(0deg) scale(1);
+  }
+  25% { 
+    transform: perspective(800px) rotateX(3deg) rotateZ(1deg) scale(1.01);
+  }
+  50% { 
+    transform: perspective(800px) rotateX(-2deg) rotateZ(-1deg) scale(1.03);
+  }
+  75% { 
+    transform: perspective(800px) rotateX(4deg) rotateZ(0.5deg) scale(1.02);
+  }
+}
+
+@keyframes fluidWave {
+  0%, 100% { 
+    transform: translateY(0px) rotate(0deg) skew(0deg, 0deg);
+  }
+  20% { 
+    transform: translateY(-2px) rotate(0.5deg) skew(1deg, 0deg);
+  }
+  40% { 
+    transform: translateY(-4px) rotate(-0.3deg) skew(-1deg, 0.5deg);
+  }
+  60% { 
+    transform: translateY(-6px) rotate(0.7deg) skew(0.5deg, -1deg);
+  }
+  80% { 
+    transform: translateY(-3px) rotate(-0.5deg) skew(-0.5deg, 0.5deg);
+  }
+}
+
+@keyframes waterDropShimmer {
+  0%, 100% { 
+    opacity: 0.3;
+    transform: scale(1) rotate(0deg);
+  }
+  50% { 
+    opacity: 0.8;
+    transform: scale(1.05) rotate(2deg);
+  }
+}
+
+@keyframes waterDropHighlight {
+  0%, 100% { 
+    opacity: 0.2;
+    transform: translateX(0px) translateY(0px);
+  }
+  25% { 
+    opacity: 0.6;
+    transform: translateX(2px) translateY(-2px);
+  }
+  50% { 
+    opacity: 0.4;
+    transform: translateX(-1px) translateY(1px);
+  }
+  75% { 
+    opacity: 0.7;
+    transform: translateX(1px) translateY(-1px);
+  }
+}
+
+@keyframes waterFlow {
+  0%, 100% { 
+    transform: scale(1) rotate(0deg) skew(0deg, 0deg);
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  }
+  25% { 
+    transform: scale(1.02) rotate(1deg) skew(2deg, -1deg);
+    border-radius: 70% 30% 40% 60% / 70% 40% 60% 30%;
+  }
+  50% { 
+    transform: scale(1.05) rotate(-1deg) skew(-1deg, 2deg);
+    border-radius: 50% 50% 20% 80% / 50% 20% 80% 50%;
+  }
+  75% { 
+    transform: scale(1.03) rotate(0.5deg) skew(1deg, -1deg);
+    border-radius: 40% 60% 70% 30% / 40% 70% 30% 60%;
+  }
+}
+
+@keyframes dropletDrip {
+  0%, 100% { 
+    transform: translateY(0px) scaleY(1);
+    clip-path: polygon(30% 0%, 70% 0%, 85% 30%, 90% 60%, 70% 100%, 30% 100%, 10% 60%, 15% 30%);
+  }
+  25% { 
+    transform: translateY(3px) scaleY(1.05);
+    clip-path: polygon(30% 0%, 70% 0%, 85% 30%, 95% 65%, 70% 100%, 30% 100%, 5% 65%, 15% 30%);
+  }
+  50% { 
+    transform: translateY(6px) scaleY(1.1);
+    clip-path: polygon(30% 0%, 70% 0%, 85% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 15% 30%);
+  }
+  75% { 
+    transform: translateY(4px) scaleY(1.08);
+    clip-path: polygon(30% 0%, 70% 0%, 85% 30%, 95% 65%, 70% 100%, 30% 100%, 5% 65%, 15% 30%);
+  }
+}
+
+@keyframes waterReflection {
+  0%, 100% { 
+    background: radial-gradient(ellipse at 25% 25%, 
+      rgba(255, 255, 255, 0.8) 0%,
+      rgba(255, 255, 255, 0.4) 20%,
+      rgba(0, 191, 255, 0.3) 40%,
+      transparent 70%);
+  }
+  50% { 
+    background: radial-gradient(ellipse at 75% 75%, 
+      rgba(255, 255, 255, 0.6) 0%,
+      rgba(255, 255, 255, 0.3) 25%,
+      rgba(138, 43, 226, 0.4) 45%,
+      transparent 75%);
+  }
+}
+
+@keyframes waterSurface {
+  0%, 100% { 
+    background: radial-gradient(ellipse at 70% 30%, 
+      rgba(255, 255, 255, 0.6) 0%,
+      rgba(138, 43, 226, 0.4) 25%,
+      rgba(0, 255, 127, 0.3) 50%,
+      transparent 75%);
+  }
+  50% { 
+    background: radial-gradient(ellipse at 30% 70%, 
+      rgba(255, 255, 255, 0.4) 0%,
+      rgba(0, 255, 127, 0.5) 30%,
+      rgba(255, 20, 147, 0.3) 55%,
+      transparent 80%);
+  }
+}
+
+/* Weaving Pattern Effect */
+.weaving {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 3.5rem;
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(90deg, #8B4513, #D2691E, #CD853F, #F4A460);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: weavingPattern 8s ease-in-out infinite;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.weaving::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  right: -20px;
+  bottom: -20px;
+  background-image: 
+    linear-gradient(90deg, rgba(139, 69, 19, 0.3) 0px, transparent 1px),
+    linear-gradient(0deg, rgba(210, 105, 30, 0.3) 0px, transparent 1px),
+    repeating-linear-gradient(90deg, 
+      rgba(139, 69, 19, 0.1) 0px, 
+      rgba(210, 105, 30, 0.1) 8px, 
+      rgba(205, 133, 63, 0.1) 16px, 
+      rgba(244, 164, 96, 0.1) 24px);
+  background-size: 32px 32px, 32px 32px, 32px 32px;
+  animation: weavingGrid 6s ease-in-out infinite;
+  z-index: -1;
+  border-radius: 8px;
+}
+
+.weaving::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    repeating-linear-gradient(45deg,
+      rgba(139, 69, 19, 0.8) 0px,
+      rgba(210, 105, 30, 0.8) 4px,
+      rgba(205, 133, 63, 0.8) 8px,
+      rgba(244, 164, 96, 0.8) 12px,
+      rgba(139, 69, 19, 0.8) 16px);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: weavingThreads 4s ease-in-out infinite;
+  z-index: -2;
+}
+
+@keyframes weavingPattern {
+  0%, 100% { 
+    transform: scale(1) rotate(0deg);
+    background-position: 0% 0%;
+  }
+  25% { 
+    transform: scale(1.02) rotate(0.5deg);
+    background-position: 25% 25%;
+  }
+  50% { 
+    transform: scale(1.05) rotate(-0.5deg);
+    background-position: 50% 50%;
+  }
+  75% { 
+    transform: scale(1.03) rotate(0.3deg);
+    background-position: 75% 75%;
+  }
+}
+
+@keyframes weavingGrid {
+  0%, 100% { 
+    background-position: 0px 0px, 0px 0px, 0px 0px;
+    opacity: 0.3;
+  }
+  25% { 
+    background-position: 8px 8px, 8px 8px, 8px 8px;
+    opacity: 0.5;
+  }
+  50% { 
+    background-position: 16px 16px, 16px 16px, 16px 16px;
+    opacity: 0.4;
+  }
+  75% { 
+    background-position: 24px 24px, 24px 24px, 24px 24px;
+    opacity: 0.6;
+  }
+}
+
+@keyframes weavingThreads {
+  0%, 100% { 
+    background-position: 0px 0px;
+    transform: scale(1);
+  }
+  33% { 
+    background-position: 8px 8px;
+    transform: scale(1.01);
+  }
+  66% { 
+    background-position: 16px 16px;
+    transform: scale(1.02);
+  }
+}
+
+/* Halftone Distortion Effect */
+.halftone {
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: 4rem;
+  position: relative;
+  display: inline-block;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+  animation: halftoneDistort 6s ease-in-out infinite;
+  filter: contrast(1.5) brightness(0.8);
+}
+
+.halftone::before {
+  content: '';
+  position: absolute;
+  top: -30px;
+  left: -30px;
+  right: -30px;
+  bottom: -30px;
+  background-image: 
+    radial-gradient(circle at 20% 20%, rgba(0, 0, 0, 0.8) 2px, transparent 2px),
+    radial-gradient(circle at 80% 20%, rgba(0, 0, 0, 0.6) 1px, transparent 1px),
+    radial-gradient(circle at 40% 60%, rgba(0, 0, 0, 0.7) 1.5px, transparent 1.5px),
+    radial-gradient(circle at 60% 80%, rgba(0, 0, 0, 0.5) 1px, transparent 1px),
+    radial-gradient(circle at 30% 40%, rgba(0, 0, 0, 0.9) 2px, transparent 2px);
+  background-size: 8px 8px, 6px 6px, 10px 10px, 4px 4px, 12px 12px;
+  background-position: 0px 0px, 2px 2px, 4px 4px, 6px 6px, 8px 8px;
+  animation: halftoneGrid 4s ease-in-out infinite;
+  z-index: -1;
+  border-radius: 4px;
+}
+
+.halftone::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(ellipse at 60% 30%, rgba(0, 0, 0, 0.9) 0%, transparent 70%),
+    radial-gradient(ellipse at 40% 70%, rgba(0, 0, 0, 0.7) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 50%, rgba(0, 0, 0, 0.5) 0%, transparent 50%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: halftoneRipple 5s ease-in-out infinite;
+  z-index: -2;
+}
+
+@keyframes halftoneDistort {
+  0%, 100% { 
+    transform: perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1) skew(0deg, 0deg);
+    filter: contrast(1.5) brightness(0.8) blur(0px);
+  }
+  25% { 
+    transform: perspective(1000px) rotateX(5deg) rotateY(-3deg) scale(1.02) skew(2deg, -1deg);
+    filter: contrast(1.8) brightness(0.6) blur(0.5px);
+  }
+  50% { 
+    transform: perspective(1000px) rotateX(-3deg) rotateY(5deg) scale(1.05) skew(-2deg, 2deg);
+    filter: contrast(2.0) brightness(0.7) blur(0px);
+  }
+  75% { 
+    transform: perspective(1000px) rotateX(3deg) rotateY(-2deg) scale(1.03) skew(1deg, -2deg);
+    filter: contrast(1.6) brightness(0.9) blur(0.3px);
+  }
+}
+
+@keyframes halftoneGrid {
+  0%, 100% { 
+    background-position: 0px 0px, 2px 2px, 4px 4px, 6px 6px, 8px 8px;
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  25% { 
+    background-position: 2px 2px, 4px 4px, 6px 6px, 8px 8px, 10px 10px;
+    opacity: 0.6;
+    transform: scale(1.02);
+  }
+  50% { 
+    background-position: 4px 4px, 6px 6px, 8px 8px, 10px 10px, 12px 12px;
+    opacity: 0.9;
+    transform: scale(1.05);
+  }
+  75% { 
+    background-position: 6px 6px, 8px 8px, 10px 10px, 12px 12px, 14px 14px;
+    opacity: 0.7;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes halftoneRipple {
+  0%, 100% { 
+    background: 
+      radial-gradient(ellipse at 60% 30%, rgba(0, 0, 0, 0.9) 0%, transparent 70%),
+      radial-gradient(ellipse at 40% 70%, rgba(0, 0, 0, 0.7) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 50%, rgba(0, 0, 0, 0.5) 0%, transparent 50%);
+    transform: scale(1);
+  }
+  33% { 
+    background: 
+      radial-gradient(ellipse at 70% 40%, rgba(0, 0, 0, 0.8) 0%, transparent 60%),
+      radial-gradient(ellipse at 30% 60%, rgba(0, 0, 0, 0.6) 0%, transparent 70%),
+      radial-gradient(ellipse at 90% 40%, rgba(0, 0, 0, 0.4) 0%, transparent 60%);
+    transform: scale(1.02);
+  }
+  66% { 
+    background: 
+      radial-gradient(ellipse at 50% 20%, rgba(0, 0, 0, 0.7) 0%, transparent 80%),
+      radial-gradient(ellipse at 50% 80%, rgba(0, 0, 0, 0.8) 0%, transparent 50%),
+      radial-gradient(ellipse at 70% 60%, rgba(0, 0, 0, 0.6) 0%, transparent 70%);
+    transform: scale(1.05);
+  }
+}
+
+/* Puddle Transformation Effect */
+.puddle {
+  transform: perspective(500px) rotateX(60deg) rotateY(0deg) scale(1.2) !important;
+  border-radius: 50% 50% 50% 50% / 80% 80% 20% 20% !important;
+  clip-path: ellipse(90% 40% at 50% 50%) !important;
+  padding: 2rem 4rem !important;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 191, 255, 0.9) 0%,
+    rgba(0, 255, 127, 0.8) 30%,
+    rgba(138, 43, 226, 0.9) 60%,
+    rgba(255, 20, 147, 0.8) 100%
+  ) !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: white !important;
+  color: white !important;
+  border: 3px solid rgba(255, 255, 255, 0.4) !important;
+  box-shadow: 
+    inset 0 0 30px rgba(255, 255, 255, 0.3),
+    0 0 40px rgba(0, 191, 255, 0.6),
+    0 0 80px rgba(138, 43, 226, 0.4),
+    0 20px 60px rgba(0, 0, 0, 0.3) !important;
+  animation: puddleRipple 2s ease-in-out infinite,
+             puddleShimmer 3s ease-in-out infinite,
+             puddleFlow 4s ease-in-out infinite !important;
+  transition: all 0.8s ease-in-out !important;
+}
+
+/* Dissolving Text Container */
+.dissolvingText {
+  display: inline-block;
+  position: relative;
+  font-family: 'Dancing Script', 'Great Vibes', 'Satisfy', 'Allura', 'Alex Brush', cursive;
+  font-weight: 700;
+  font-size: 4.5rem;
+  color: white;
+}
+
+/* Individual Letter Dissolution */
+.dissolvingLetter {
+  display: inline-block;
+  position: relative;
+  animation: letterDissolve 8s ease-in-out infinite;
+  transform-origin: center bottom;
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.8));
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(0, 191, 255, 0.8) 50%,
+    rgba(138, 43, 226, 0.9) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  border-radius: 8px;
+  padding: 0.2rem;
+}
+
+.dissolvingLetter::before {
+  content: attr(data-char);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 191, 255, 0.8) 0%,
+    rgba(0, 255, 127, 0.7) 30%,
+    rgba(138, 43, 226, 0.8) 60%,
+    rgba(255, 20, 147, 0.7) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: letterMelt 8s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.dissolvingLetter::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  width: 2px;
+  height: 20px;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 191, 255, 0.8) 0%,
+    rgba(138, 43, 226, 0.6) 50%,
+    transparent 100%
+  );
+  transform: translateX(-50%);
+  animation: letterDrip 8s ease-in-out infinite;
+  border-radius: 2px;
+}
+
+@keyframes letterDissolve {
+  0% { 
+    transform: translateY(0px) rotate(0deg) scale(1) skew(0deg, 0deg);
+    opacity: 1;
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.8));
+    border-radius: 8px;
+    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+  }
+  10% { 
+    transform: translateY(-2px) rotate(0.5deg) scale(1.01) skew(0.5deg, 0deg);
+    opacity: 0.98;
+    filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.85));
+    border-radius: 12px;
+    clip-path: polygon(5% 0%, 95% 0%, 100% 100%, 0% 100%);
+  }
+  20% { 
+    transform: translateY(-4px) rotate(1deg) scale(1.02) skew(1deg, 0.5deg);
+    opacity: 0.95;
+    filter: drop-shadow(0 0 15px rgba(0, 191, 255, 0.8));
+    border-radius: 16px;
+    clip-path: polygon(10% 0%, 90% 0%, 95% 100%, 5% 100%);
+  }
+  30% { 
+    transform: translateY(-6px) rotate(1.5deg) scale(1.03) skew(1.5deg, 1deg);
+    opacity: 0.9;
+    filter: drop-shadow(0 0 18px rgba(0, 191, 255, 0.75));
+    border-radius: 20px;
+    clip-path: polygon(15% 0%, 85% 0%, 90% 100%, 10% 100%);
+  }
+  40% { 
+    transform: translateY(-8px) rotate(2deg) scale(1.05) skew(2deg, 1.5deg);
+    opacity: 0.85;
+    filter: drop-shadow(0 0 20px rgba(0, 255, 127, 0.7));
+    border-radius: 25px;
+    clip-path: polygon(20% 0%, 80% 0%, 85% 100%, 15% 100%);
+  }
+  50% { 
+    transform: translateY(-10px) rotate(2.5deg) scale(1.08) skew(2.5deg, 2deg);
+    opacity: 0.8;
+    filter: drop-shadow(0 0 22px rgba(0, 255, 127, 0.65));
+    border-radius: 30px;
+    clip-path: polygon(25% 0%, 75% 0%, 80% 100%, 20% 100%);
+  }
+  60% { 
+    transform: translateY(-12px) rotate(3deg) scale(1.1) skew(3deg, 2.5deg);
+    opacity: 0.75;
+    filter: drop-shadow(0 0 25px rgba(138, 43, 226, 0.6));
+    border-radius: 35px;
+    clip-path: polygon(30% 0%, 70% 0%, 75% 100%, 25% 100%);
+  }
+  70% { 
+    transform: translateY(-14px) rotate(3.5deg) scale(1.12) skew(3.5deg, 3deg);
+    opacity: 0.7;
+    filter: drop-shadow(0 0 28px rgba(138, 43, 226, 0.55));
+    border-radius: 40px;
+    clip-path: polygon(35% 0%, 65% 0%, 70% 100%, 30% 100%);
+  }
+  80% { 
+    transform: translateY(-16px) rotate(4deg) scale(1.15) skew(4deg, 3.5deg);
+    opacity: 0.6;
+    filter: drop-shadow(0 0 30px rgba(255, 20, 147, 0.5));
+    border-radius: 45px;
+    clip-path: polygon(40% 0%, 60% 0%, 65% 100%, 35% 100%);
+  }
+  90% { 
+    transform: translateY(-18px) rotate(4.5deg) scale(1.18) skew(4.5deg, 4deg);
+    opacity: 0.5;
+    filter: drop-shadow(0 0 32px rgba(255, 20, 147, 0.45));
+    border-radius: 50px;
+    clip-path: polygon(45% 0%, 55% 0%, 60% 100%, 40% 100%);
+  }
+  95% { 
+    transform: translateY(-20px) rotate(5deg) scale(1.2) skew(5deg, 4.5deg);
+    opacity: 0.3;
+    filter: drop-shadow(0 0 35px rgba(255, 255, 255, 0.4));
+    border-radius: 60px;
+    clip-path: polygon(47% 0%, 53% 0%, 58% 100%, 42% 100%);
+  }
+  100% { 
+    transform: translateY(-22px) rotate(5.5deg) scale(1.25) skew(5.5deg, 5deg);
+    opacity: 0.1;
+    filter: drop-shadow(0 0 40px rgba(0, 191, 255, 0.3));
+    border-radius: 70px;
+    clip-path: polygon(49% 0%, 51% 0%, 55% 100%, 45% 100%);
+  }
+}
+
+@keyframes letterMelt {
+  0% { 
+    transform: scale(1) skew(0deg, 0deg);
+    opacity: 1;
+  }
+  25% { 
+    transform: scale(1.05) skew(1deg, 0deg);
+    opacity: 0.8;
+  }
+  50% { 
+    transform: scale(1.1) skew(2deg, 1deg);
+    opacity: 0.6;
+  }
+  75% { 
+    transform: scale(1.15) skew(3deg, 2deg);
+    opacity: 0.4;
+  }
+  100% { 
+    transform: scale(1.2) skew(4deg, 3deg);
+    opacity: 0.2;
+  }
+}
+
+@keyframes letterDrip {
+  0% { 
+    height: 0px;
+    opacity: 0;
+    width: 2px;
+  }
+  10% { 
+    height: 2px;
+    opacity: 0.3;
+    width: 2px;
+  }
+  20% { 
+    height: 5px;
+    opacity: 0.5;
+    width: 2px;
+  }
+  30% { 
+    height: 8px;
+    opacity: 0.6;
+    width: 2px;
+  }
+  40% { 
+    height: 12px;
+    opacity: 0.7;
+    width: 2px;
+  }
+  50% { 
+    height: 15px;
+    opacity: 0.8;
+    width: 2px;
+  }
+  60% { 
+    height: 18px;
+    opacity: 0.75;
+    width: 2px;
+  }
+  70% { 
+    height: 22px;
+    opacity: 0.7;
+    width: 2px;
+  }
+  80% { 
+    height: 25px;
+    opacity: 0.6;
+    width: 2px;
+  }
+  90% { 
+    height: 28px;
+    opacity: 0.4;
+    width: 2px;
+  }
+  95% { 
+    height: 30px;
+    opacity: 0.2;
+    width: 2px;
+  }
+  100% { 
+    height: 32px;
+    opacity: 0.1;
+    width: 2px;
+  }
+}
+
+.puddle::before {
+  content: '';
+  position: absolute;
+  top: -25px;
+  left: -25px;
+  right: -25px;
+  bottom: -25px;
+  background: radial-gradient(ellipse at 30% 20%, 
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(255, 255, 255, 0.5) 15%,
+    rgba(0, 191, 255, 0.4) 30%,
+    transparent 60%);
+  border-radius: 50% 50% 50% 50% / 80% 80% 20% 20% !important;
+  clip-path: ellipse(90% 40% at 50% 50%) !important;
+  animation: puddleReflection 2.5s ease-in-out infinite,
+             puddleDistort 3.5s ease-in-out infinite !important;
+  z-index: -1;
+}
+
+.puddle::after {
+  content: '';
+  position: absolute;
+  top: -15px;
+  left: -15px;
+  right: -15px;
+  bottom: -15px;
+  background: radial-gradient(ellipse at 70% 30%, 
+    rgba(255, 255, 255, 0.7) 0%,
+    rgba(138, 43, 226, 0.5) 20%,
+    rgba(0, 255, 127, 0.4) 40%,
+    transparent 70%);
+  border-radius: 50% 50% 50% 50% / 80% 80% 20% 20% !important;
+  clip-path: ellipse(90% 40% at 50% 50%) !important;
+  animation: puddleWave 3s ease-in-out infinite,
+             puddleGlow 2s ease-in-out infinite !important;
+  z-index: -2;
+}
+
+@keyframes puddleRipple {
+  0%, 100% { 
+    transform: perspective(500px) rotateX(60deg) rotateY(0deg) scale(1.2);
+    border-radius: 50% 50% 50% 50% / 80% 80% 20% 20%;
+  }
+  25% { 
+    transform: perspective(500px) rotateX(65deg) rotateY(2deg) scale(1.25);
+    border-radius: 60% 40% 40% 60% / 85% 75% 25% 15%;
+  }
+  50% { 
+    transform: perspective(500px) rotateX(55deg) rotateY(-2deg) scale(1.3);
+    border-radius: 40% 60% 60% 40% / 75% 85% 15% 25%;
+  }
+  75% { 
+    transform: perspective(500px) rotateX(62deg) rotateY(1deg) scale(1.22);
+    border-radius: 55% 45% 45% 55% / 82% 78% 22% 18%;
+  }
+}
+
+@keyframes puddleShimmer {
+  0%, 100% { 
+    box-shadow: 
+      inset 0 0 30px rgba(255, 255, 255, 0.3),
+      0 0 40px rgba(0, 191, 255, 0.6),
+      0 0 80px rgba(138, 43, 226, 0.4),
+      0 20px 60px rgba(0, 0, 0, 0.3);
+  }
+  50% { 
+    box-shadow: 
+      inset 0 0 40px rgba(255, 255, 255, 0.5),
+      0 0 60px rgba(0, 255, 127, 0.8),
+      0 0 100px rgba(255, 20, 147, 0.6),
+      0 25px 80px rgba(0, 0, 0, 0.4);
+  }
+}
+
+@keyframes puddleFlow {
+  0%, 100% { 
+    background: linear-gradient(
+      180deg,
+      rgba(0, 191, 255, 0.9) 0%,
+      rgba(0, 255, 127, 0.8) 30%,
+      rgba(138, 43, 226, 0.9) 60%,
+      rgba(255, 20, 147, 0.8) 100%
+    );
+  }
+  33% { 
+    background: linear-gradient(
+      200deg,
+      rgba(0, 255, 127, 0.9) 0%,
+      rgba(138, 43, 226, 0.8) 30%,
+      rgba(255, 20, 147, 0.9) 60%,
+      rgba(0, 191, 255, 0.8) 100%
+    );
+  }
+  66% { 
+    background: linear-gradient(
+      160deg,
+      rgba(138, 43, 226, 0.9) 0%,
+      rgba(255, 20, 147, 0.8) 30%,
+      rgba(0, 191, 255, 0.9) 60%,
+      rgba(0, 255, 127, 0.8) 100%
+    );
+  }
+}
+
+@keyframes puddleReflection {
+  0%, 100% { 
+    background: radial-gradient(ellipse at 30% 20%, 
+      rgba(255, 255, 255, 0.9) 0%,
+      rgba(255, 255, 255, 0.5) 15%,
+      rgba(0, 191, 255, 0.4) 30%,
+      transparent 60%);
+    opacity: 0.8;
+  }
+  50% { 
+    background: radial-gradient(ellipse at 70% 30%, 
+      rgba(255, 255, 255, 0.7) 0%,
+      rgba(255, 255, 255, 0.3) 20%,
+      rgba(138, 43, 226, 0.5) 40%,
+      transparent 70%);
+    opacity: 0.6;
+  }
+}
+
+@keyframes puddleDistort {
+  0%, 100% { 
+    transform: scale(1) skew(0deg, 0deg);
+    border-radius: 50% 50% 50% 50% / 80% 80% 20% 20%;
+  }
+  25% { 
+    transform: scale(1.02) skew(1deg, -0.5deg);
+    border-radius: 60% 40% 40% 60% / 85% 75% 25% 15%;
+  }
+  50% { 
+    transform: scale(1.05) skew(-0.5deg, 1deg);
+    border-radius: 40% 60% 60% 40% / 75% 85% 15% 25%;
+  }
+  75% { 
+    transform: scale(1.03) skew(0.5deg, -1deg);
+    border-radius: 55% 45% 45% 55% / 82% 78% 22% 18%;
+  }
+}
+
+@keyframes puddleWave {
+  0%, 100% { 
+    background: radial-gradient(ellipse at 70% 30%, 
+      rgba(255, 255, 255, 0.7) 0%,
+      rgba(138, 43, 226, 0.5) 20%,
+      rgba(0, 255, 127, 0.4) 40%,
+      transparent 70%);
+    transform: scale(1);
+  }
+  50% { 
+    background: radial-gradient(ellipse at 30% 70%, 
+      rgba(255, 255, 255, 0.5) 0%,
+      rgba(0, 255, 127, 0.6) 25%,
+      rgba(255, 20, 147, 0.4) 45%,
+      transparent 75%);
+    transform: scale(1.02);
+  }
+}
+
+@keyframes puddleGlow {
+  0%, 100% { 
+    opacity: 0.6;
+    filter: brightness(1);
+  }
+  50% { 
+    opacity: 0.9;
+    filter: brightness(1.3);
+  }
+}
+
+.info {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  padding: 2rem;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  margin-top: 2rem;
+}
+
+.info h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  background: linear-gradient(45deg, #fff, #f8f9fa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.info p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  opacity: 0.9;
+}
+
+.features h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+  color: #f8f9fa;
+}
+
+.features ul {
+  list-style: none;
+  padding: 0;
+}
+
+.features li {
+  padding: 0.3rem 0;
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.features li::before {
+  content: "✨";
+  position: absolute;
+  left: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .container {
+    padding: 1rem;
+  }
+  
+  .controls {
+    padding: 1.5rem;
+  }
+  
+  .typographyDisplay {
+    font-size: 2rem;
+  }
+  
+  .circular {
+    width: 250px;
+    height: 250px;
+  }
+  
+  .circular::before {
+    font-size: 1.2rem;
+  }
+  
+  .variable {
+    font-size: 2.5rem;
+  }
+}

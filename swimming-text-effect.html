@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swimming Text Effect</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #000;
+            font-family: Arial, sans-serif;
+        }
+        
+        #canvas-container {
+            border: 2px solid #333;
+            border-radius: 10px;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
+        }
+        
+        .instructions {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: #fff;
+            font-size: 14px;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+    <div class="instructions">
+        <p>游动的字体 - Swimming Text Effect</p>
+        <p>Watch the text swim and change colors!</p>
+    </div>
+    
+    <div id="canvas-container"></div>
+
+    <script>
+        let textY;
+        let time = 0;
+        
+        function setup() {
+            // Create the canvas
+            let canvas = createCanvas(710, 400);
+            canvas.parent('canvas-container');
+            
+            // Set background to black
+            background(0);
+            
+            // Set color mode to hue-saturation-brightness (HSB)
+            colorMode(HSB, 360, 100, 100);
+            
+            // Set screen reader accessible description
+            describe('A swimming Chinese text that changes colors and moves gently');
+            
+            // Initialize text position
+            textY = height / 2;
+        }
+        
+        function draw() {
+            // Clear the background with a subtle fade effect
+            background(0, 0, 0, 20);
+            
+            // Calculate swimming movement using sin() for smooth vertical motion
+            let swimmingOffset = sin(time * 0.02) * 15;
+            let currentTextY = textY + swimmingOffset;
+            
+            // Add a subtle horizontal drift using noise
+            let driftOffset = (noise(time * 0.01) - 0.5) * 8;
+            
+            // Calculate rainbow color based on frameCount
+            let hue = (frameCount * 2) % 360;
+            
+            // Create multiple text layers for glow effect
+            let textContent = "游动的字体";
+            
+            // Draw glow layers (larger, more transparent)
+            for (let i = 5; i >= 1; i--) {
+                let glowSize = 100 + (i * 8);
+                let glowOpacity = 20 - (i * 3);
+                let glowHue = (hue + (i * 30)) % 360;
+                
+                fill(glowHue, 90, 90, glowOpacity);
+                textSize(glowSize);
+                textAlign(CENTER, CENTER);
+                text(textContent, width/2 + driftOffset, currentTextY);
+            }
+            
+            // Draw the main text (solid, bright)
+            fill(hue, 90, 90);
+            textSize(100);
+            textAlign(CENTER, CENTER);
+            text(textContent, width/2 + driftOffset, currentTextY);
+            
+            // Add subtle color variation to individual characters
+            push();
+            translate(width/2 + driftOffset, currentTextY);
+            
+            for (let i = 0; i < textContent.length; i++) {
+                let charOffset = (i - textContent.length/2) * 80;
+                let charHue = (hue + (i * 60)) % 360;
+                let charSwim = sin(time * 0.03 + i) * 5;
+                
+                fill(charHue, 95, 95);
+                textSize(100);
+                textAlign(CENTER, CENTER);
+                text(textContent[i], charOffset, charSwim);
+            }
+            pop();
+            
+            // Add floating particles for extra psychedelic effect
+            for (let i = 0; i < 20; i++) {
+                let particleX = (sin(time * 0.01 + i) * 200) + width/2;
+                let particleY = (cos(time * 0.008 + i) * 150) + height/2;
+                let particleHue = (hue + i * 18) % 360;
+                let particleSize = sin(time * 0.02 + i) * 3 + 5;
+                
+                fill(particleHue, 80, 80, 30);
+                noStroke();
+                ellipse(particleX, particleY, particleSize, particleSize);
+            }
+            
+            // Increment time for animation
+            time++;
+        }
+        
+        // Add mouse interaction for extra color effects
+        function mouseMoved() {
+            // Subtle color shift based on mouse position
+            let mouseInfluence = map(mouseX, 0, width, -50, 50);
+            // This could be used to influence the hue offset
+        }
+        
+        // Add click interaction to change swimming pattern
+        function mousePressed() {
+            // Reset or change the swimming pattern
+            time = 0;
+        }
+    </script>
+</body>
+</html>

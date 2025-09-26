@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Molecular Text Effect</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #000;
+            font-family: Arial, sans-serif;
+            color: #fff;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .input-section {
+            margin-bottom: 20px;
+            text-align: center;
+            width: 100%;
+        }
+        
+        .input-label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 18px;
+            color: #fff;
+        }
+        
+        .text-input {
+            width: 100%;
+            max-width: 500px;
+            padding: 15px;
+            font-size: 16px;
+            border: 2px solid #333;
+            border-radius: 10px;
+            background-color: #222;
+            color: #fff;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .text-input:focus {
+            outline: none;
+            border-color: #666;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+        }
+        
+        .text-input::placeholder {
+            color: #888;
+        }
+        
+        #canvas-container {
+            border: 2px solid #333;
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
+            margin-top: 20px;
+        }
+        
+        .instructions {
+            margin-top: 20px;
+            text-align: center;
+            color: #ccc;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 10px 0;
+        }
+        
+        .feature-list li {
+            margin: 5px 0;
+            padding: 5px 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 5px;
+            display: inline-block;
+            margin: 5px;
+        }
+        
+        .controls {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .control-btn {
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid #444;
+            border-radius: 5px;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .control-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="input-section">
+            <label for="textInput" class="input-label">Enter your text:</label>
+            <input 
+                type="text" 
+                id="textInput" 
+                class="text-input"
+                placeholder="Type anything here..."
+                autocomplete="off"
+            >
+        </div>
+        
+        <div id="canvas-container"></div>
+        
+        <div class="instructions">
+            <h3>Molecular Text Effect</h3>
+            <ul class="feature-list">
+                <li>🧬 Molecular particle system</li>
+                <li>💥 Explosion & reassembly</li>
+                <li>🌈 Rainbow particle colors</li>
+                <li>✨ Psychedelic glow effects</li>
+                <li>🎯 Real-time text updates</li>
+            </ul>
+            <div class="controls">
+                <button class="control-btn" onclick="triggerExplosion()">💥 Explode</button>
+                <button class="control-btn" onclick="toggleAutoExplode()">⏰ Auto Explode</button>
+                <button class="control-btn" onclick="resetAnimation()">🔄 Reset</button>
+            </div>
+            <p>Press <strong>SPACE</strong> to explode, <strong>R</strong> to reset, or use the buttons above!</p>
+        </div>
+    </div>
+
+    <script>
+        let font;
+        let displayText = "游动的字体";
+        let textPoints = [];
+        let particles = [];
+        let isExploding = false;
+        let autoExplode = false;
+        let explosionTimer = 0;
+        let reassemblySpeed = 0.05;
+        let textInput;
+        let animationPhase = 0; // 0: normal, 1: exploding, 2: scattered, 3: reassembling
+        
+        function preload() {
+            // Load a CJK-capable font locally so Chinese glyphs render as points
+            font = loadFont('NotoSansSC-Regular.otf');
+        }
+        
+        function setup() {
+            // Create the canvas
+            let canvas = createCanvas(710, 400);
+            canvas.parent('canvas-container');
+            
+            // Set background to black
+            background(0);
+            
+            // Set color mode to hue-saturation-brightness (HSB)
+            colorMode(HSB, 360, 100, 100);
+            
+            // Set screen reader accessible description
+            describe('A molecular text effect where text explodes into particles and reassembles');
+            
+            // Get reference to input field
+            textInput = document.getElementById('textInput');
+            
+            // Add event listener for text input
+            textInput.addEventListener('input', function() {
+                displayText = this.value || "游动的字体";
+                generateTextPoints();
+                resetParticles();
+            });
+            
+            // Initialize text points
+            generateTextPoints();
+            initializeParticles();
+            
+            // Start auto-explosion timer
+            explosionTimer = millis() + 5000; // First explosion after 5 seconds
+        }
+        
+        function generateTextPoints() {
+            textPoints = font.textToPoints(displayText, 0, 0, 100, {
+                sampleFactor: 0.3, // Lower = more points, higher = fewer points
+                simplifyThreshold: 0
+            });
+            
+            // Center the text
+            let bounds = font.textBounds(displayText, 0, 0, 100);
+            let offsetX = (width - bounds.w) / 2 - bounds.x;
+            let offsetY = (height + bounds.h) / 2 - bounds.y;
+            
+            for (let i = 0; i < textPoints.length; i++) {
+                textPoints[i].x += offsetX;
+                textPoints[i].y += offsetY;
+            }
+        }
+        
+        function initializeParticles() {
+            particles = [];
+            for (let i = 0; i < textPoints.length; i++) {
+                particles.push({
+                    originalX: textPoints[i].x,
+                    originalY: textPoints[i].y,
+                    currentX: textPoints[i].x,
+                    currentY: textPoints[i].y,
+                    targetX: textPoints[i].x,
+                    targetY: textPoints[i].y,
+                    velocityX: 0,
+                    velocityY: 0,
+                    size: random(2, 6),
+                    hue: random(360),
+                    opacity: 100,
+                    phase: 0 // 0: normal, 1: exploding, 2: scattered, 3: reassembling
+                });
+            }
+        }
+        
+        function resetParticles() {
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].currentX = particles[i].originalX;
+                particles[i].currentY = particles[i].originalY;
+                particles[i].targetX = particles[i].originalX;
+                particles[i].targetY = particles[i].originalY;
+                particles[i].velocityX = 0;
+                particles[i].velocityY = 0;
+                particles[i].phase = 0;
+            }
+            animationPhase = 0;
+            isExploding = false;
+        }
+        
+        function draw() {
+            // Clear the background with a subtle fade effect
+            background(0, 0, 0, 30);
+            
+            // Update particles
+            updateParticles();
+            
+            // Draw particles with glow effect
+            drawParticlesWithGlow();
+            
+            // Handle auto-explosion
+            if (autoExplode && millis() > explosionTimer && animationPhase === 0) {
+                triggerExplosion();
+                explosionTimer = millis() + random(3000, 6000); // Next explosion in 3-6 seconds
+            }
+        }
+        
+        function updateParticles() {
+            for (let i = 0; i < particles.length; i++) {
+                let p = particles[i];
+                
+                // Update hue over time
+                p.hue = (p.hue + 1) % 360;
+                
+                if (animationPhase === 1) { // Exploding
+                    // Add random velocity for explosion
+                    p.velocityX += random(-2, 2);
+                    p.velocityY += random(-2, 2);
+                    
+                    // Apply velocity
+                    p.currentX += p.velocityX;
+                    p.currentY += p.velocityY;
+                    
+                    // Add some drag
+                    p.velocityX *= 0.98;
+                    p.velocityY *= 0.98;
+                    
+                    // Check if explosion is complete
+                    if (frameCount % 30 === 0) {
+                        animationPhase = 2; // Move to scattered phase
+                    }
+                } else if (animationPhase === 2) { // Scattered
+                    // Particles stay scattered for a moment
+                    if (frameCount % 60 === 0) {
+                        animationPhase = 3; // Move to reassembly phase
+                    }
+                } else if (animationPhase === 3) { // Reassembling
+                    // Move particles back to original positions
+                    let dx = p.originalX - p.currentX;
+                    let dy = p.originalY - p.currentY;
+                    
+                    p.currentX += dx * reassemblySpeed;
+                    p.currentY += dy * reassemblySpeed;
+                    
+                    // Check if reassembly is complete
+                    if (abs(dx) < 1 && abs(dy) < 1) {
+                        p.currentX = p.originalX;
+                        p.currentY = p.originalY;
+                        animationPhase = 0; // Back to normal
+                        isExploding = false;
+                    }
+                }
+            }
+        }
+        
+        function drawParticlesWithGlow() {
+            // Draw glow layers
+            for (let glow = 3; glow >= 1; glow--) {
+                for (let i = 0; i < particles.length; i++) {
+                    let p = particles[i];
+                    let glowSize = p.size + (glow * 2);
+                    let glowOpacity = 20 - (glow * 5);
+                    
+                    fill(p.hue, 90, 90, glowOpacity);
+                    noStroke();
+                    ellipse(p.currentX, p.currentY, glowSize, glowSize);
+                }
+            }
+            
+            // Draw main particles
+            for (let i = 0; i < particles.length; i++) {
+                let p = particles[i];
+                
+                fill(p.hue, 90, 90);
+                noStroke();
+                ellipse(p.currentX, p.currentY, p.size, p.size);
+            }
+        }
+        
+        function triggerExplosion() {
+            if (animationPhase === 0) {
+                isExploding = true;
+                animationPhase = 1;
+                
+                // Give each particle a random explosion velocity
+                for (let i = 0; i < particles.length; i++) {
+                    let p = particles[i];
+                    let angle = random(TWO_PI);
+                    let force = random(3, 8);
+                    p.velocityX = cos(angle) * force;
+                    p.velocityY = sin(angle) * force;
+                }
+            }
+        }
+        
+        function toggleAutoExplode() {
+            autoExplode = !autoExplode;
+            if (autoExplode) {
+                explosionTimer = millis() + 2000; // Next explosion in 2 seconds
+            }
+        }
+        
+        function resetAnimation() {
+            resetParticles();
+        }
+        
+        // Keyboard controls
+        function keyPressed() {
+            // Prevent default space bar behavior (page scrolling)
+            if (key === ' ') {
+                key.preventDefault();
+                triggerExplosion();
+                return false;
+            } else if (key === 'r' || key === 'R') {
+                resetAnimation();
+                return false;
+            } else if (key === 'Enter') {
+                textInput.focus();
+                return false;
+            } else if (key === 'Escape') {
+                textInput.value = '';
+                displayText = "游动的字体";
+                generateTextPoints();
+                resetParticles();
+                return false;
+            }
+        }
+        
+        // Add global keyboard event listener for better space bar detection
+        function setupKeyboardListeners() {
+            document.addEventListener('keydown', function(event) {
+                // Only handle if not typing in input field
+                if (event.target !== textInput) {
+                    if (event.code === 'Space') {
+                        event.preventDefault();
+                        triggerExplosion();
+                    } else if (event.key === 'r' || event.key === 'R') {
+                        event.preventDefault();
+                        resetAnimation();
+                    } else if (event.key === 'Enter') {
+                        event.preventDefault();
+                        textInput.focus();
+                    } else if (event.key === 'Escape') {
+                        event.preventDefault();
+                        textInput.value = '';
+                        displayText = "游动的字体";
+                        generateTextPoints();
+                        resetParticles();
+                    }
+                }
+            });
+        }
+        
+        // Make functions globally accessible
+        window.triggerExplosion = triggerExplosion;
+        window.toggleAutoExplode = toggleAutoExplode;
+        window.resetAnimation = resetAnimation;
+    </script>
+</body>
+</html>

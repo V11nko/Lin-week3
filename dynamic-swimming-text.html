@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Swimming Text Effect</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #000;
+            font-family: Arial, sans-serif;
+            color: #fff;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .input-section {
+            margin-bottom: 20px;
+            text-align: center;
+            width: 100%;
+        }
+        
+        .input-label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 18px;
+            color: #fff;
+        }
+        
+        .text-input {
+            width: 100%;
+            max-width: 500px;
+            padding: 15px;
+            font-size: 16px;
+            border: 2px solid #333;
+            border-radius: 10px;
+            background-color: #222;
+            color: #fff;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .text-input:focus {
+            outline: none;
+            border-color: #666;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+        }
+        
+        .text-input::placeholder {
+            color: #888;
+        }
+        
+        #canvas-container {
+            border: 2px solid #333;
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
+            margin-top: 20px;
+        }
+        
+        .instructions {
+            margin-top: 20px;
+            text-align: center;
+            color: #ccc;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 10px 0;
+        }
+        
+        .feature-list li {
+            margin: 5px 0;
+            padding: 5px 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 5px;
+            display: inline-block;
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="input-section">
+            <label for="textInput" class="input-label">Enter your text:</label>
+            <input 
+                type="text" 
+                id="textInput" 
+                class="text-input"
+                placeholder="Type anything here..."
+                autocomplete="off"
+            >
+        </div>
+        
+        <div id="canvas-container"></div>
+        
+        <div class="instructions">
+            <h3>Dynamic Swimming Text Effect</h3>
+            <ul class="feature-list">
+                <li>🌈 Rainbow color cycling</li>
+                <li>🌊 Swimming/floating motion</li>
+                <li>✨ Psychedelic glow effect</li>
+                <li>🎯 Real-time text updates</li>
+                <li>🎨 HSB color mode</li>
+            </ul>
+            <p>Type in the input field above to see your text come alive!</p>
+        </div>
+    </div>
+
+    <script>
+        let displayText = "游动的字体";
+        let textY;
+        let time = 0;
+        let textInput;
+        
+        function setup() {
+            // Create the canvas
+            let canvas = createCanvas(710, 400);
+            canvas.parent('canvas-container');
+            
+            // Set background to black
+            background(0);
+            
+            // Set color mode to hue-saturation-brightness (HSB)
+            colorMode(HSB, 360, 100, 100);
+            
+            // Set screen reader accessible description
+            describe('A dynamic swimming text that changes colors and moves based on user input');
+            
+            // Initialize text position
+            textY = height / 2;
+            
+            // Get reference to input field
+            textInput = document.getElementById('textInput');
+            
+            // Add event listener for text input
+            textInput.addEventListener('input', function() {
+                displayText = this.value || "游动的字体";
+            });
+            
+            // Add event listener for focus to clear placeholder
+            textInput.addEventListener('focus', function() {
+                if (this.value === "") {
+                    this.placeholder = "";
+                }
+            });
+            
+            // Add event listener for blur to restore placeholder
+            textInput.addEventListener('blur', function() {
+                if (this.value === "") {
+                    this.placeholder = "Type anything here...";
+                }
+            });
+        }
+        
+        function draw() {
+            // Clear the background with a subtle fade effect
+            background(0, 0, 0, 20);
+            
+            // Calculate swimming movement using sin() for smooth vertical motion
+            let swimmingOffset = sin(time * 0.02) * 15;
+            let currentTextY = textY + swimmingOffset;
+            
+            // Add a subtle horizontal drift using noise
+            let driftOffset = (noise(time * 0.01) - 0.5) * 8;
+            
+            // Calculate rainbow color based on frameCount
+            let hue = (frameCount * 2) % 360;
+            
+            // Create multiple text layers for glow effect
+            let textContent = displayText;
+            
+            // Draw glow layers (larger, more transparent)
+            for (let i = 5; i >= 1; i--) {
+                let glowSize = 100 + (i * 8);
+                let glowOpacity = 20 - (i * 3);
+                let glowHue = (hue + (i * 30)) % 360;
+                
+                fill(glowHue, 90, 90, glowOpacity);
+                textSize(glowSize);
+                textAlign(CENTER, CENTER);
+                text(textContent, width/2 + driftOffset, currentTextY);
+            }
+            
+            // Draw the main text (solid, bright)
+            fill(hue, 90, 90);
+            textSize(100);
+            textAlign(CENTER, CENTER);
+            text(textContent, width/2 + driftOffset, currentTextY);
+            
+            // Add subtle color variation to individual characters if text is short enough
+            if (textContent.length <= 10) {
+                push();
+                translate(width/2 + driftOffset, currentTextY);
+                
+                for (let i = 0; i < textContent.length; i++) {
+                    let charOffset = (i - textContent.length/2) * 80;
+                    let charHue = (hue + (i * 60)) % 360;
+                    let charSwim = sin(time * 0.03 + i) * 5;
+                    
+                    fill(charHue, 95, 95);
+                    textSize(100);
+                    textAlign(CENTER, CENTER);
+                    text(textContent[i], charOffset, charSwim);
+                }
+                pop();
+            }
+            
+            // Add floating particles for extra psychedelic effect
+            for (let i = 0; i < 20; i++) {
+                let particleX = (sin(time * 0.01 + i) * 200) + width/2;
+                let particleY = (cos(time * 0.008 + i) * 150) + height/2;
+                let particleHue = (hue + i * 18) % 360;
+                let particleSize = sin(time * 0.02 + i) * 3 + 5;
+                
+                fill(particleHue, 80, 80, 30);
+                noStroke();
+                ellipse(particleX, particleY, particleSize, particleSize);
+            }
+            
+            // Add text input indicator (subtle pulsing border)
+            if (textInput === document.activeElement) {
+                let pulseAlpha = sin(time * 0.05) * 50 + 100;
+                stroke(0, 0, 100, pulseAlpha);
+                strokeWeight(2);
+                noFill();
+                rect(0, 0, width, height);
+            }
+            
+            // Increment time for animation
+            time++;
+        }
+        
+        // Add keyboard shortcuts
+        function keyPressed() {
+            // Focus input field with Enter key
+            if (key === 'Enter') {
+                textInput.focus();
+            }
+            // Clear text with Escape key
+            if (key === 'Escape') {
+                textInput.value = '';
+                displayText = "游动的字体";
+            }
+        }
+        
+        // Add mouse interaction for extra color effects
+        function mouseMoved() {
+            // Subtle color shift based on mouse position
+            let mouseInfluence = map(mouseX, 0, width, -50, 50);
+            // This could be used to influence the hue offset
+        }
+        
+        // Add click interaction to change swimming pattern
+        function mousePressed() {
+            // Reset or change the swimming pattern
+            time = 0;
+        }
+        
+        // Add window resize handling
+        function windowResized() {
+            // Keep canvas responsive
+            resizeCanvas(710, 400);
+        }
+    </script>
+</body>
+</html>
