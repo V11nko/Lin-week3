@@ -110,7 +110,7 @@ export function PhysicalBookshelf({ books, onBookSelect }: PhysicalBookshelfProp
         {Array.from({ length: 3 }).map((_, i) => (
           <mesh key={i} position={[0, 0.5 + i * 0.8, -0.15]}>
             <boxGeometry args={[2.6, 0.02, 0.02]} />
-            <meshBasicMaterial
+            <meshStandardMaterial
               color="#ffffff"
               emissive="#4a6a8b"
               emissiveIntensity={0.4}

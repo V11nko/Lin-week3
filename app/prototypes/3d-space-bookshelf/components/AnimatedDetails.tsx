@@ -110,7 +110,7 @@ export function AnimatedDetails() {
         {/* Navigation Lights */}
         <mesh position={[0, 0.15, 0.2]}>
           <sphereGeometry args={[0.03, 8, 8]} />
-          <meshBasicMaterial
+          <meshStandardMaterial
             color="#00ff00"
             emissive="#00ff00"
             emissiveIntensity={0.8}
@@ -118,7 +118,7 @@ export function AnimatedDetails() {
         </mesh>
         <mesh position={[0, 0.15, -0.2]}>
           <sphereGeometry args={[0.03, 8, 8]} />
-          <meshBasicMaterial
+          <meshStandardMaterial
             color="#ff0000"
             emissive="#ff0000"
             emissiveIntensity={0.8}
@@ -164,7 +164,7 @@ export function AnimatedDetails() {
             (Math.random() - 0.5) * 15
           ]}>
             <sphereGeometry args={[0.02, 8, 8]} />
-            <meshBasicMaterial
+            <meshStandardMaterial
               color="#4a90e2"
               transparent
               opacity={0.7}
@@ -225,7 +225,7 @@ export function AnimatedDetails() {
             (Math.random() - 0.5) * 20
           ]}>
             <sphereGeometry args={[0.01, 8, 8]} />
-            <meshBasicMaterial
+            <meshStandardMaterial
               color="#ffffff"
               transparent
               opacity={0.6}

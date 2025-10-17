@@ -53,7 +53,7 @@ export function FloatingBookshelf({ books, onBookSelect }: FloatingBookshelfProp
           <Float key={i} speed={1.5} rotationIntensity={0.1} floatIntensity={0.3}>
             <mesh position={[x, Math.sin(i * 3) * 0.5, z]}>
               <sphereGeometry args={[0.1, 16, 16]} />
-              <meshBasicMaterial
+              <meshStandardMaterial
                 color="#4a90e2"
                 transparent
                 opacity={0.6}
@@ -110,7 +110,7 @@ export function FloatingBookshelf({ books, onBookSelect }: FloatingBookshelfProp
           {[-4, 4].map((x, i) => (
             <mesh key={i} position={[x, 2.5, -1.4]}>
               <sphereGeometry args={[0.15, 16, 16]} />
-              <meshBasicMaterial
+              <meshStandardMaterial
                 color="#ffd700"
                 emissive="#ffd700"
                 emissiveIntensity={1.0}

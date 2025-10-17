@@ -236,7 +236,7 @@ export default function BasketballJourney() {
   const dragRef = useRef(null);
 
   // Basketball drag interaction
-  const handleMouseDown = (e) => {
+  const handleMouseDown = (e: React.MouseEvent) => {
     if (currentSpace === 1) {
       if (isAnimatingShot) return;
       setIsDragging(true);
@@ -248,7 +248,7 @@ export default function BasketballJourney() {
     }
   };
 
-  const handleMouseMove = (e) => {
+  const handleMouseMove = (e: React.MouseEvent) => {
     if (isDragging && currentSpace === 1) {
       const rect = e.currentTarget.getBoundingClientRect();
       const newX = ((e.clientX - rect.left) / rect.width) * 100;
@@ -269,7 +269,7 @@ export default function BasketballJourney() {
       const startTs = performance.now();
       setIsAnimatingShot(true);
 
-      const animate = (ts) => {
+      const animate = (ts: number) => {
         const t = Math.min(1, (ts - startTs) / durationMs);
         const bx = (1 - t) * (1 - t) * start.x + 2 * (1 - t) * t * control.x + t * t * end.x;
         const by = (1 - t) * (1 - t) * start.y + 2 * (1 - t) * t * control.y + t * t * end.y;
@@ -297,7 +297,7 @@ export default function BasketballJourney() {
   };
 
   // Watering can interaction
-  const handleWateringCanDrag = (e) => {
+  const handleWateringCanDrag = (e: React.MouseEvent) => {
     if (currentSpace === 2) {
       const rect = e.currentTarget.getBoundingClientRect();
       const x = ((e.clientX - rect.left) / rect.width) * 100;

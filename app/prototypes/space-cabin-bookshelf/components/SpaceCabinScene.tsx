@@ -2,7 +2,7 @@
 
 import { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { Float } from '@react-three/drei';
+import { Float, Stars } from '@react-three/drei';
 import * as THREE from 'three';
 
 export function SpaceCabinScene() {
@@ -208,7 +208,7 @@ export function SpaceCabinScene() {
               {/* Screen */}
               <mesh position={[0, 0, 0.06]}>
                 <planeGeometry args={[0.6, 0.4]} />
-                <meshBasicMaterial
+                <meshStandardMaterial
                   color="#00ffff"
                   emissive="#00ffff"
                   emissiveIntensity={0.3}
@@ -219,7 +219,7 @@ export function SpaceCabinScene() {
               {Array.from({ length: 4 }).map((_, j) => (
                 <mesh key={j} position={[-0.25 + j * 0.15, -0.15, 0.06]}>
                   <cylinderGeometry args={[0.03, 0.03, 0.02, 8]} />
-                  <meshBasicMaterial
+                  <meshStandardMaterial
                     color="#ff6b6b"
                     emissive="#ff6b6b"
                     emissiveIntensity={0.2}
@@ -241,7 +241,7 @@ export function SpaceCabinScene() {
         return (
           <mesh key={i} position={[x, 3.8, z]} rotation={[0, angle, 0]}>
             <boxGeometry args={[0.8, 0.05, 0.05]} />
-            <meshBasicMaterial
+            <meshStandardMaterial
               color="#ffffff"
               emissive="#4a6a8b"
               emissiveIntensity={0.6}
@@ -267,7 +267,7 @@ export function SpaceCabinScene() {
         <Float speed={0.2} rotationIntensity={0.1} floatIntensity={0.2}>
           <mesh position={[3, 1, -5]}>
             <planeGeometry args={[4, 2]} />
-            <meshBasicMaterial
+            <meshStandardMaterial
               color="#8a4a8b"
               transparent
               opacity={0.3}
@@ -306,7 +306,7 @@ export function SpaceCabinScene() {
             {/* Solar Panels */}
             <mesh position={[-0.4, 0, 0]}>
               <planeGeometry args={[0.6, 0.3]} />
-              <meshBasicMaterial
+              <meshStandardMaterial
                 color="#000080"
                 emissive="#0000ff"
                 emissiveIntensity={0.1}
@@ -314,7 +314,7 @@ export function SpaceCabinScene() {
             </mesh>
             <mesh position={[0.4, 0, 0]}>
               <planeGeometry args={[0.6, 0.3]} />
-              <meshBasicMaterial
+              <meshStandardMaterial
                 color="#000080"
                 emissive="#0000ff"
                 emissiveIntensity={0.1}
@@ -327,7 +327,7 @@ export function SpaceCabinScene() {
         <Float speed={0.1} rotationIntensity={0.02} floatIntensity={0.3}>
           <mesh position={[0, 0, -15]}>
             <planeGeometry args={[20, 10]} />
-            <meshBasicMaterial
+            <meshStandardMaterial
               color="#4a1a5c"
               transparent
               opacity={0.2}

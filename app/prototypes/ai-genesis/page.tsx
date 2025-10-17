@@ -80,6 +80,7 @@ export default function AIGenesis() {
 
     const dpr = typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1;
     function resize() {
+      if (!canvas || !ctx) return;
       const { innerWidth, innerHeight } = window;
       canvas.width = Math.floor(innerWidth * dpr);
       canvas.height = Math.floor(innerHeight * dpr);
@@ -348,6 +349,7 @@ export default function AIGenesis() {
     }
 
     function step(timestamp: number) {
+      if (!ctx) return;
       if (!lastTimeRef.current) lastTimeRef.current = timestamp;
       const dt = timestamp - lastTimeRef.current;
       lastTimeRef.current = timestamp;

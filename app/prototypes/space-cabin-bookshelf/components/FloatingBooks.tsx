@@ -60,7 +60,7 @@ function FloatingBook({ book, index }: FloatingBookProps) {
   const bookThickness = 0.04 + Math.random() * 0.02;
 
   // Position books in different areas of the cabin
-  const positions = [
+  const positions: [number, number, number][] = [
     [-3, 2, 1],
     [0, 2.5, -2],
     [3, 1.8, 0.5]
@@ -108,7 +108,7 @@ function FloatingBook({ book, index }: FloatingBookProps) {
         {/* Floating Glow Effect */}
         <mesh position={[0, 0, 0]}>
           <boxGeometry args={[0.35, 0.45, bookThickness + 0.02]} />
-          <meshBasicMaterial
+          <meshStandardMaterial
             color="#4a90e2"
             transparent
             opacity={0.1}

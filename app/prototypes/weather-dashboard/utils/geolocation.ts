@@ -32,13 +32,13 @@ export const getCurrentLocation = (): Promise<GeolocationPosition> => {
         let errorMessage = 'Unable to retrieve your location.';
         
         switch (error.code) {
-          case error.PERMISSION_DENIED:
+          case 1: // PERMISSION_DENIED
             errorMessage = 'Location access denied by user.';
             break;
-          case error.POSITION_UNAVAILABLE:
+          case 2: // POSITION_UNAVAILABLE
             errorMessage = 'Location information is unavailable.';
             break;
-          case error.TIMEOUT:
+          case 3: // TIMEOUT
             errorMessage = 'Location request timed out.';
             break;
           default:

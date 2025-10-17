@@ -84,7 +84,7 @@ export function StationDetails() {
           {/* Screen */}
           <mesh position={[0, 0, 0.05]}>
             <planeGeometry args={[0.5, 0.7]} />
-            <meshBasicMaterial
+            <meshStandardMaterial
               color="#00ffff"
               emissive="#00ffff"
               emissiveIntensity={0.4}
@@ -100,7 +100,7 @@ export function StationDetails() {
                 0.06
               ]}>
                 <sphereGeometry args={[0.01, 8, 8]} />
-                <meshBasicMaterial
+                <meshStandardMaterial
                   color="#00ffff"
                   emissive="#00ffff"
                   emissiveIntensity={0.8}
@@ -208,7 +208,7 @@ export function StationDetails() {
               0.02
             ]}>
               <sphereGeometry args={[0.02, 8, 8]} />
-              <meshBasicMaterial
+              <meshStandardMaterial
                 color="#00ffff"
                 emissive="#00ffff"
                 emissiveIntensity={0.6}
@@ -227,7 +227,7 @@ export function StationDetails() {
             (Math.random() - 0.5) * 8
           ]}>
             <sphereGeometry args={[0.005, 8, 8]} />
-            <meshBasicMaterial
+            <meshStandardMaterial
               color="#ffffff"
               transparent
               opacity={0.6}
@@ -267,7 +267,7 @@ export function StationDetails() {
           {Array.from({ length: 6 }).map((_, j) => (
             <mesh key={j} position={[-0.25 + j * 0.1, -0.2, 0.06]}>
               <cylinderGeometry args={[0.02, 0.02, 0.01, 8]} />
-              <meshBasicMaterial
+              <meshStandardMaterial
                 color="#ff6b6b"
                 emissive="#ff6b6b"
                 emissiveIntensity={0.2}

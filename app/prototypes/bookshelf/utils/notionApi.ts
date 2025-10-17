@@ -55,8 +55,18 @@ class NotionApiClient {
       'Authorization': `Bearer ${this.apiKey}`,
       'Notion-Version': '2022-06-28',
       'Content-Type': 'application/json',
-      ...options.headers,
     };
+    
+    // Add any additional headers from options
+    if (options.headers) {
+      if (options.headers instanceof Headers) {
+        options.headers.forEach((value, key) => {
+          headers[key] = value;
+        });
+      } else {
+        Object.assign(headers, options.headers);
+      }
+    }
 
     // Prepare fetch options
     const fetchOptions: RequestInit = {
@@ -64,24 +74,6 @@ class NotionApiClient {
       headers,
     };
 
-    // Handle SSL certificate issues in development environment
-    if (typeof window === 'undefined') {
-      // We're in Node.js environment (server-side)
-      try {
-        // Try to use node-fetch with proper SSL handling
-        const https = require('https');
-        const agent = new https.Agent({
-          rejectUnauthorized: false, // Allow self-signed certificates in development
-        });
-        
-        // Use global fetch with agent if available
-        if (global.fetch) {
-          fetchOptions.agent = agent;
-        }
-      } catch (error) {
-        console.warn('Could not set up SSL agent:', error);
-      }
-    }
     
     try {
       const response = await fetch(url, fetchOptions);

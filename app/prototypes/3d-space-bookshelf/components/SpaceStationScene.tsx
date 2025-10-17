@@ -266,7 +266,7 @@ export function SpaceStationScene() {
             -30 + Math.random() * 40
           ]}>
             <sphereGeometry args={[0.02, 8, 8]} />
-            <meshBasicMaterial
+            <meshStandardMaterial
               color="#ffffff"
               emissive="#ffffff"
               emissiveIntensity={0.8}
