@@ -1,11 +1,13 @@
 "use client";
 
 import styles from './styles.module.css';
-import { Geist } from 'next/font/google';
+// Temporarily disabled due to network issues
+// import { Geist } from 'next/font/google';
 import Link from 'next/link';
 import { useState, useRef } from 'react';
 
-const geist = Geist({ subsets: ['latin'] });
+// const geist = Geist({ subsets: ['latin'] });
+const geist = { className: 'font-sans' };
 
 const THEMES = {
   blue: {

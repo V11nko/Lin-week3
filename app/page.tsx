@@ -15,6 +15,26 @@ export default function Home() {
       description: 'An interactive button that creates a colorful confetti explosion',
       path: '/prototypes/confetti-button'
     },
+    {
+      title: 'Weather Dashboard',
+      description: 'Real-time weather data using OpenWeatherMap API with location detection',
+      path: '/prototypes/weather-dashboard'
+    },
+    {
+      title: 'My Bookshelf',
+      description: 'Reading tracker powered by Notion API with vibrant gallery display',
+      path: '/prototypes/bookshelf'
+    },
+    {
+      title: '3D Space Station Bookshelf',
+      description: 'Immersive 3D bookshelf in zero gravity with floating books and astronaut objects',
+      path: '/prototypes/3d-space-bookshelf'
+    },
+    {
+      title: 'Orbital Library',
+      description: 'Serene space station cabin with realistic bookshelf and panoramic cosmic views',
+      path: '/prototypes/space-cabin-bookshelf'
+    },
     // Add your new prototypes here like this:
     // {
     //   title: 'Your new prototype',

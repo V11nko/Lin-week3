@@ -1,0 +1,57 @@
+# Environment Variables Template for Prototyping with Cursor
+# Copy this content to a new file called .env.local in your project root
+# DO NOT commit .env.local to version control
+
+# =============================================================================
+# NOTION API CONFIGURATION (for My Bookshelf prototype)
+# =============================================================================
+
+# Your Notion Integration Token
+# Get this from: https://notion.so/my-integrations
+# Create a new integration and copy the token here
+NOTION_API_KEY=your_notion_integration_token_here
+
+# Your Notion Database ID
+# Get this from your database URL: https://notion.so/your-workspace/DATABASE_ID?v=...
+# Or from the database page properties
+NOTION_DATABASE_ID=your_database_id_here
+
+# =============================================================================
+# WEATHER API CONFIGURATION (for Weather Dashboard prototype)
+# =============================================================================
+
+# OpenWeatherMap API Key
+# Get this from: https://openweathermap.org/api
+OPENWEATHER_API_KEY=fc8e858142ecf74e37f6553233654220
+
+# =============================================================================
+# DEVELOPMENT SETTINGS
+# =============================================================================
+
+# Next.js Development Settings
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+
+# Debug Mode (set to 'true' for development debugging)
+DEBUG=false
+
+# =============================================================================
+# FUTURE API INTEGRATIONS
+# =============================================================================
+
+# Add other API keys here as you create new prototypes
+# Example:
+# SPOTIFY_CLIENT_ID=your_spotify_client_id
+# SPOTIFY_CLIENT_SECRET=your_spotify_client_secret
+# GITHUB_TOKEN=your_github_token
+
+# =============================================================================
+# SETUP INSTRUCTIONS
+# =============================================================================
+
+# 1. Create a new file called .env.local in your project root
+# 2. Copy this entire content into that file
+# 3. Replace 'your_notion_integration_token_here' with your actual Notion token
+# 4. Replace 'your_database_id_here' with your actual database ID
+# 5. Never commit .env.local to version control
+# 6. Each team member should create their own .env.local file
+# 7. For production, use your hosting platform's environment variable settings

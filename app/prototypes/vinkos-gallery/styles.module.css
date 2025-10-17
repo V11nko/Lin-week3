@@ -2,16 +2,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Gunter:wght@400&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Acumin+Variable+Concept:wght@100..900&display=swap');
 
-/* CSS Variables for Neon Colors */
-:root {
-  --neon-pink: #ff0080;
-  --neon-green: #00ff80;
-  --neon-purple: #8000ff;
-  --neon-blue: #0080ff;
-  --neon-yellow: #ffff00;
-  --dark-bg: #0a0a0a;
-  --glow-intensity: 0 0 20px;
-}
 
 /* Global Styles */
 .container {

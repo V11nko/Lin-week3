@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emoji Particle Weather Scene Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            z-index: 10;
+            position: relative;
+        }
+
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 2rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-container {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 200px;
+            max-width: 300px;
+            padding: 0.75rem 1rem;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            font-size: 0.9rem;
+            outline: none;
+            backdrop-filter: blur(10px);
+            z-index: 20;
+            position: relative;
+        }
+
+        .search-input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .search-button {
+            padding: 0.75rem 1.5rem;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            cursor: pointer;
+            font-size: 0.9rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.2s ease;
+            z-index: 20;
+            position: relative;
+        }
+
+        .search-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-1px);
+        }
+
+        .controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+            z-index: 20;
+            position: relative;
+        }
+
+        .control-button {
+            padding: 0.5rem 1rem;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            cursor: pointer;
+            font-size: 0.8rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.2s ease;
+        }
+
+        .control-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .control-button.active {
+            background: rgba(255, 255, 255, 0.4);
+            border-color: rgba(255, 255, 255, 0.6);
+        }
+
+        .weather-info {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            z-index: 20;
+            position: relative;
+        }
+
+        .weather-condition {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .weather-details {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        .canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        #particleCanvas {
+            width: 100%;
+            height: 100%;
+            background: transparent;
+        }
+
+        .aria-live {
+            position: absolute;
+            left: -10000px;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+        }
+
+        .instructions {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            color: #2c3e50;
+            z-index: 20;
+            position: relative;
+        }
+
+        .instructions h3 {
+            margin-bottom: 1rem;
+            color: #34495e;
+        }
+
+        .instructions ul {
+            margin-left: 1.5rem;
+        }
+
+        .instructions li {
+            margin-bottom: 0.5rem;
+        }
+
+        .instructions code {
+            background: rgba(0, 0, 0, 0.1);
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-family: 'Monaco', 'Menlo', monospace;
+        }
+
+        @media (max-width: 768px) {
+            .search-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .search-input {
+                max-width: 100%;
+            }
+            
+            .controls {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="canvas-container">
+        <canvas id="particleCanvas"></canvas>
+    </div>
+
+    <div class="container">
+        <h1>🌤️ Emoji Particle Weather Scene</h1>
+        
+        <div class="search-container">
+            <input 
+                type="text" 
+                id="cityInput" 
+                class="search-input" 
+                placeholder="Enter city name (e.g., New York, London, Tokyo)"
+                value="New York"
+            >
+            <button id="searchButton" class="search-button">Get Weather</button>
+        </div>
+
+        <div class="controls">
+            <button id="pauseButton" class="control-button">Pause Animation</button>
+            <button id="clearButton" class="control-button">Clear Particles</button>
+        </div>
+
+        <div class="weather-info">
+            <div id="weatherCondition" class="weather-condition">Loading...</div>
+            <div id="weatherDetails" class="weather-details">Click "Get Weather" to start</div>
+        </div>
+
+        <div class="instructions">
+            <h3>📋 Usage Instructions</h3>
+            <ul>
+                <li><strong>API Key:</strong> Replace <code>YOUR_API_KEY</code> in the JavaScript with your OpenWeatherMap API key</li>
+                <li><strong>Search:</strong> Enter a city name and click "Get Weather" to fetch data and spawn particles</li>
+                <li><strong>Controls:</strong> Use "Pause Animation" to stop/start particles, "Clear Particles" to remove all</li>
+                <li><strong>Keyboard:</strong> Press 'P' to toggle pause, 'C' to clear particles</li>
+                <li><strong>Performance:</strong> Particle count adjusts automatically based on screen size</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="ariaLive" class="aria-live" aria-live="polite" aria-atomic="true"></div>
+
+    <script>
+        // ============================================================================
+        // EMOJI PARTICLE WEATHER SCENE
+        // ============================================================================
+        // 
+        // USAGE:
+        // 1. Replace YOUR_API_KEY with your OpenWeatherMap API key
+        // 2. Call spawnEmojiForCondition(condition, cloudiness) after getting weather data
+        // 3. Use the controls to pause/clear animations
+        //
+        // API ENDPOINT: https://api.openweathermap.org/data/2.5/weather
+        // ============================================================================
+
+        // Configuration - adjust these values to tune performance and appearance
+        const CONFIG = {
+            // Performance settings
+            maxParticles: 150,           // Maximum particles on large screens
+            mobileReduction: 0.5,        // Reduce particle count by 50% on mobile
+            
+            // Animation settings
+            gravity: 0.3,               // How fast particles fall
+            swayAmount: 0.5,            // How much particles sway horizontally
+            rotationSpeed: 0.05,        // How fast particles rotate
+            
+            // Visual settings
+            emojiSizeMin: 18,           // Minimum emoji size in pixels
+            emojiSizeMax: 36,           // Maximum emoji size in pixels
+            burstDuration: 1000,        // Initial burst animation duration (ms)
+            
+            // API settings
+            apiKey: 'fc8e858142ecf74e37f6553233654220',     // Replace with your OpenWeatherMap API key
+            apiUrl: 'https://api.openweathermap.org/data/2.5/weather'
+        };
+
+        // Weather condition mapping
+        const WEATHER_EMOJIS = {
+            'Rain': { emoji: '💦', count: 120 },
+            'Drizzle': { emoji: '💦', count: 100 },
+            'Thunderstorm': { emoji: '⛈️', count: 80 },
+            'Clear': { emoji: '☀️', count: 80 },
+            'Clouds': { emoji: '☁️', count: 100 }, // Will be adjusted based on cloudiness
+            'Snow': { emoji: '❄️', count: 100 },
+            'Mist': { emoji: '🌫️', count: 60 },
+            'Fog': { emoji: '🌫️', count: 60 },
+            'Haze': { emoji: '🌫️', count: 60 },
+            'default': { emoji: '🌧️', count: 60 }
+        };
+
+        // Global state
+        let canvas, ctx;
+        let particles = [];
+        let animationId;
+        let isPaused = false;
+        let lastSpawnTime = 0;
+
+        // Particle class
+        class Particle {
+            constructor(x, y, emoji, size) {
+                this.x = x;
+                this.y = y;
+                this.emoji = emoji;
+                this.size = size;
+                this.vx = (Math.random() - 0.5) * 2; // Initial horizontal velocity
+                this.vy = Math.random() * 2 + 1;     // Initial vertical velocity
+                this.rotation = Math.random() * Math.PI * 2;
+                this.rotationSpeed = (Math.random() - 0.5) * CONFIG.rotationSpeed;
+                this.life = 1.0;
+                this.age = 0;
+                this.burstPhase = true;
+                this.burstStartTime = Date.now();
+            }
+
+            update() {
+                if (this.burstPhase) {
+                    // Burst phase - particles scatter outward
+                    const burstProgress = (Date.now() - this.burstStartTime) / CONFIG.burstDuration;
+                    if (burstProgress >= 1) {
+                        this.burstPhase = false;
+                    } else {
+                        // Gradually transition from burst to fall
+                        const burstFactor = 1 - burstProgress;
+                        this.vx *= 0.98;
+                        this.vy = Math.max(this.vy * 0.98, CONFIG.gravity);
+                    }
+                } else {
+                    // Fall phase - particles fall with gravity and sway
+                    this.vy += CONFIG.gravity;
+                    this.vx += Math.sin(this.age * 0.01) * CONFIG.swayAmount * 0.1;
+                }
+
+                this.x += this.vx;
+                this.y += this.vy;
+                this.rotation += this.rotationSpeed;
+                this.age++;
+
+                // Fade out near bottom
+                const canvasHeight = canvas.height;
+                if (this.y > canvasHeight - 100) {
+                    this.life = Math.max(0, 1 - (this.y - (canvasHeight - 100)) / 100);
+                }
+
+                return this.life > 0 && this.y < canvasHeight + 50;
+            }
+
+            draw() {
+                if (this.life <= 0) return;
+
+                ctx.save();
+                ctx.globalAlpha = this.life;
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation);
+                ctx.font = `${this.size}px Arial`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(this.emoji, 0, 0);
+                ctx.restore();
+            }
+        }
+
+        // Initialize canvas
+        function initCanvas() {
+            canvas = document.getElementById('particleCanvas');
+            ctx = canvas.getContext('2d');
+            
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+        }
+
+        // Get particle count based on screen size and condition
+        function getParticleCount(baseCount, condition, cloudiness) {
+            let count = baseCount;
+            
+            // Adjust for cloudiness if it's a cloudy condition
+            if (condition === 'Clouds') {
+                if (cloudiness >= 80) {
+                    count = 100; // Overcast
+                } else if (cloudiness >= 20) {
+                    count = Math.floor(25 + (cloudiness - 20) * 0.25); // Partly cloudy (25-40)
+                } else {
+                    count = 20; // Few clouds
+                }
+            }
+            
+            // Reduce for mobile
+            if (window.innerWidth < 600) {
+                count = Math.floor(count * CONFIG.mobileReduction);
+            }
+            
+            return Math.min(count, CONFIG.maxParticles);
+        }
+
+        // Main function to spawn emoji particles based on weather condition
+        function spawnEmojiForCondition(condition, cloudiness = 0, emojiOverride = null) {
+            // Clear existing particles
+            particles = [];
+            
+            // Determine emoji and count
+            let emoji, count;
+            
+            if (emojiOverride) {
+                emoji = emojiOverride;
+                count = 60; // Default count for custom emoji
+            } else {
+                const weatherData = WEATHER_EMOJIS[condition] || WEATHER_EMOJIS.default;
+                emoji = weatherData.emoji;
+                count = getParticleCount(weatherData.count, condition, cloudiness);
+            }
+            
+            // Create particles
+            for (let i = 0; i < count; i++) {
+                const x = Math.random() * canvas.width;
+                const y = -50 - Math.random() * 100; // Start above screen
+                const size = CONFIG.emojiSizeMin + Math.random() * (CONFIG.emojiSizeMax - CONFIG.emojiSizeMin);
+                
+                particles.push(new Particle(x, y, emoji, size));
+            }
+            
+            // Update ARIA live region
+            updateAriaLive(condition, count);
+            
+            console.log(`Spawned ${count} ${emoji} particles for ${condition} weather`);
+        }
+
+        // Update screen reader information
+        function updateAriaLive(condition, count) {
+            const ariaLive = document.getElementById('ariaLive');
+            ariaLive.textContent = `Current weather: ${condition} — ${count} emoji particles active`;
+        }
+
+        // Animation loop
+        function animate() {
+            if (!isPaused) {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                // Update and draw particles
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    const particle = particles[i];
+                    if (particle.update()) {
+                        particle.draw();
+                    } else {
+                        particles.splice(i, 1);
+                    }
+                }
+            }
+            
+            animationId = requestAnimationFrame(animate);
+        }
+
+        // Fetch weather data from API
+        async function fetchWeatherData(city) {
+            if (CONFIG.apiKey === 'YOUR_API_KEY') {
+                throw new Error('Please replace YOUR_API_KEY with your actual OpenWeatherMap API key');
+            }
+            
+            const url = `${CONFIG.apiUrl}?q=${encodeURIComponent(city)}&appid=${CONFIG.apiKey}&units=metric`;
+            
+            try {
+                const response = await fetch(url);
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                return await response.json();
+            } catch (error) {
+                console.error('Error fetching weather data:', error);
+                throw error;
+            }
+        }
+
+        // Handle weather data and spawn particles
+        function handleWeatherData(data) {
+            const condition = data.weather[0].main;
+            const cloudiness = data.clouds ? data.clouds.all : 0;
+            const description = data.weather[0].description;
+            const temp = Math.round(data.main.temp);
+            const city = data.name;
+            const country = data.sys.country;
+            
+            // Update UI
+            document.getElementById('weatherCondition').textContent = `${condition} in ${city}, ${country}`;
+            document.getElementById('weatherDetails').textContent = `${description} • ${temp}°C • ${cloudiness}% clouds`;
+            
+            // Spawn particles
+            spawnEmojiForCondition(condition, cloudiness);
+        }
+
+        // Event handlers
+        function setupEventHandlers() {
+            // Search button
+            document.getElementById('searchButton').addEventListener('click', async () => {
+                const city = document.getElementById('cityInput').value.trim();
+                if (!city) return;
+                
+                try {
+                    document.getElementById('weatherCondition').textContent = 'Loading...';
+                    document.getElementById('weatherDetails').textContent = 'Fetching weather data...';
+                    
+                    const data = await fetchWeatherData(city);
+                    handleWeatherData(data);
+                } catch (error) {
+                    document.getElementById('weatherCondition').textContent = 'Error';
+                    document.getElementById('weatherDetails').textContent = error.message;
+                    console.error('Weather fetch error:', error);
+                }
+            });
+            
+            // Enter key in input
+            document.getElementById('cityInput').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    document.getElementById('searchButton').click();
+                }
+            });
+            
+            // Pause button
+            document.getElementById('pauseButton').addEventListener('click', () => {
+                isPaused = !isPaused;
+                const button = document.getElementById('pauseButton');
+                button.textContent = isPaused ? 'Resume Animation' : 'Pause Animation';
+                button.classList.toggle('active', isPaused);
+            });
+            
+            // Clear button
+            document.getElementById('clearButton').addEventListener('click', () => {
+                particles = [];
+                updateAriaLive('None', 0);
+            });
+            
+            // Keyboard shortcuts
+            document.addEventListener('keydown', (e) => {
+                if (e.key.toLowerCase() === 'p') {
+                    document.getElementById('pauseButton').click();
+                } else if (e.key.toLowerCase() === 'c') {
+                    document.getElementById('clearButton').click();
+                }
+            });
+        }
+
+        // Initialize everything
+        function init() {
+            initCanvas();
+            setupEventHandlers();
+            animate();
+            
+            // Load initial weather for New York
+            document.getElementById('searchButton').click();
+        }
+
+        // Start when page loads
+        document.addEventListener('DOMContentLoaded', init);
+
+        // Export function for external use
+        window.spawnEmojiForCondition = spawnEmojiForCondition;
+    </script>
+</body>
+</html>

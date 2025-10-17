@@ -16,6 +16,19 @@ body {
   -webkit-font-smoothing: antialiased;
   /* 5. Set default font */
   font-family: var(--font-geist-sans), system-ui, sans-serif;
+  color: #13FF00;
+  background-color: #121824;
+}
+
+/* CSS Variables for Neon Colors (for vinkos-gallery) */
+:root {
+  --neon-pink: #ff0080;
+  --neon-green: #00ff80;
+  --neon-purple: #8000ff;
+  --neon-blue: #0080ff;
+  --neon-yellow: #ffff00;
+  --dark-bg: #0a0a0a;
+  --glow-intensity: 0 0 20px;
 }
 
 /* 5. Improve media defaults */

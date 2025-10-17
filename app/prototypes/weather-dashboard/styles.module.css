@@ -1,0 +1,592 @@
+/* Weather Dashboard Styles */
+.container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+  padding: 2rem;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  position: relative;
+}
+
+/* Emoji Particle Canvas Container */
+.canvasContainer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1; /* Behind content but above background */
+}
+
+#emojiParticleCanvas {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 2rem;
+  color: white;
+  position: relative;
+  z-index: 20; /* Above the canvas */
+}
+
+.backLink {
+  display: inline-block;
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  transition: color 0.2s ease;
+}
+
+.backLink:hover {
+  color: white;
+}
+
+.title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem 0;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  margin: 0;
+  opacity: 0.9;
+}
+
+.main {
+  max-width: 600px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 20; /* Above the canvas */
+}
+
+.controls {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.refreshButton {
+  background: rgba(255, 255, 255, 0.2);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(10px);
+}
+
+.refreshButton:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateY(-1px);
+}
+
+.refreshButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid #e74c3c;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  text-align: center;
+  color: #2c3e50;
+}
+
+.error p {
+  margin: 0 0 1rem 0;
+  color: #e74c3c;
+  font-weight: 500;
+}
+
+.retryButton {
+  background: #e74c3c;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background 0.2s ease;
+}
+
+.retryButton:hover {
+  background: #c0392b;
+}
+
+.loading {
+  text-align: center;
+  color: white;
+  padding: 3rem 0;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  border-top: 4px solid white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 1rem auto;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.footer {
+  text-align: center;
+  margin-top: 3rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.9rem;
+  position: relative;
+  z-index: 20; /* Above the canvas */
+}
+
+.footer a {
+  color: white;
+  text-decoration: none;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
+
+.note {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .container {
+    padding: 1rem;
+  }
+  
+  .title {
+    font-size: 2rem;
+  }
+  
+  .controls {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .refreshButton {
+    width: 100%;
+    max-width: 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: 1.8rem;
+  }
+  
+  .subtitle {
+    font-size: 1rem;
+  }
+}
+
+/* Weather Card Styles */
+.weatherCard {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.weatherCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.locationInfo {
+  flex: 1;
+  min-width: 200px;
+}
+
+.locationName {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #2c3e50;
+  margin: 0 0 0.5rem 0;
+  line-height: 1.2;
+}
+
+.lastUpdated {
+  font-size: 0.9rem;
+  color: #7f8c8d;
+  margin: 0;
+}
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.temperatureSection {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.mainTemp {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.tempValue {
+  font-size: 4rem;
+  font-weight: 300;
+  color: #2c3e50;
+  line-height: 1;
+}
+
+.tempUnit {
+  font-size: 1.5rem;
+  color: #7f8c8d;
+  font-weight: 500;
+}
+
+.tempDetails {
+  flex: 1;
+  min-width: 150px;
+}
+
+.description {
+  font-size: 1.2rem;
+  color: #34495e;
+  margin: 0 0 0.5rem 0;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.feelsLike {
+  font-size: 1rem;
+  color: #7f8c8d;
+  margin: 0;
+}
+
+.weatherDetails {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 1.5rem;
+}
+
+.detailItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: rgba(52, 73, 94, 0.05);
+  border-radius: 12px;
+  transition: background 0.2s ease;
+}
+
+.detailItem:hover {
+  background: rgba(52, 73, 94, 0.1);
+}
+
+.detailIcon {
+  font-size: 1.5rem;
+  width: 2rem;
+  text-align: center;
+}
+
+.detailInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.detailLabel {
+  font-size: 0.8rem;
+  color: #7f8c8d;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.detailValue {
+  font-size: 1rem;
+  color: #2c3e50;
+  font-weight: 600;
+}
+
+/* Weather Icon Styles */
+.weatherIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  transition: transform 0.3s ease;
+}
+
+.weatherIcon:hover {
+  transform: scale(1.1);
+}
+
+.weatherIcon.small {
+  width: 3rem;
+  height: 3rem;
+  font-size: 1.5rem;
+}
+
+.weatherIcon.medium {
+  width: 4rem;
+  height: 4rem;
+  font-size: 2rem;
+}
+
+.weatherIcon.large {
+  width: 5rem;
+  height: 5rem;
+  font-size: 2.5rem;
+}
+
+.iconEmoji {
+  display: block;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+/* Search Form Styles */
+.searchForm {
+  flex: 1;
+  max-width: 400px;
+}
+
+.searchInputContainer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(
+    45deg,
+    #ff0000,
+    #ff7f00,
+    #ffff00,
+    #00ff00,
+    #0000ff,
+    #4b0082,
+    #9400d3,
+    #ff0000
+  );
+  background-size: 400% 400%;
+  border: 2px solid transparent;
+  border-radius: 25px;
+  padding: 2px;
+  animation: rainbowFlow 3s ease-in-out infinite;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+  transition: all 0.3s ease;
+}
+
+.searchInputContainer:focus-within {
+  box-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+  transform: scale(1.02);
+}
+
+.searchInputContainer::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  right: 2px;
+  bottom: 2px;
+  background: rgba(0, 0, 0, 0.8);
+  border-radius: 23px;
+  backdrop-filter: blur(10px);
+  z-index: 1;
+}
+
+.searchInput {
+  flex: 1;
+  background: transparent;
+  border: none;
+  padding: 0.75rem 1rem;
+  color: white;
+  font-size: 0.9rem;
+  outline: none;
+  border-radius: 23px;
+  position: relative;
+  z-index: 2;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.searchInput::placeholder {
+  color: rgba(255, 255, 255, 0.8);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.searchInput:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Rainbow Animation Keyframes */
+@keyframes rainbowFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.searchButton {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  padding: 0.75rem 1rem;
+  border-radius: 0 23px 23px 0;
+  color: white;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+  backdrop-filter: blur(10px);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.searchButton:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+}
+
+.searchButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Weather Theme Styles */
+.weatherCard.sunny {
+  background: linear-gradient(135deg, rgba(255, 193, 7, 0.1) 0%, rgba(255, 255, 255, 0.95) 100%);
+}
+
+.weatherCard.cloudy {
+  background: linear-gradient(135deg, rgba(108, 117, 125, 0.1) 0%, rgba(255, 255, 255, 0.95) 100%);
+}
+
+.weatherCard.rainy {
+  background: linear-gradient(135deg, rgba(0, 123, 255, 0.1) 0%, rgba(255, 255, 255, 0.95) 100%);
+}
+
+.weatherCard.snowy {
+  background: linear-gradient(135deg, rgba(248, 249, 250, 0.1) 0%, rgba(255, 255, 255, 0.95) 100%);
+}
+
+.weatherCard.stormy {
+  background: linear-gradient(135deg, rgba(52, 58, 64, 0.1) 0%, rgba(255, 255, 255, 0.95) 100%);
+}
+
+/* Loading Overlay */
+.cardLoading {
+  position: relative;
+}
+
+.loadingOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  backdrop-filter: blur(5px);
+}
+
+/* Responsive Design for Weather Card */
+@media (max-width: 768px) {
+  .weatherCard {
+    padding: 1.5rem;
+  }
+  
+  .cardHeader {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  
+  .temperatureSection {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+  
+  .tempValue {
+    font-size: 3rem;
+  }
+  
+  .weatherDetails {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .searchForm {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .weatherCard {
+    padding: 1rem;
+  }
+  
+  .tempValue {
+    font-size: 2.5rem;
+  }
+  
+  .locationName {
+    font-size: 1.3rem;
+  }
+  
+  .weatherIcon.large {
+    width: 4rem;
+    height: 4rem;
+    font-size: 2rem;
+  }
+}
